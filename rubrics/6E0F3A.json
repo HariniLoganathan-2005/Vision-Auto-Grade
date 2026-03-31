@@ -1,0 +1,9 @@
+{
+  "rubric_id": "6E0F3A",
+  "subject": "Computer Science",
+  "question": "What is Deadlock?",
+  "answer_key": "A deadlock is a situation in an operating system where two or more processes are unable to proceed because each is waiting for the other to release a resource.",
+  "total_marks": 2,
+  "steps": [],
+  "created_at": "2026-03-31T19:59:38.519726"
+}

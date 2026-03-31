@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results — VisionGrade</title>
+    <meta name="description" content="Your evaluation results with detailed AI-powered feedback and cognitive analysis.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">📝</div>
+            <span class="logo-text">VisionGrade</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/teacher">Teacher</a></li>
+            <li><a href="/student">Student</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container wide">
+
+        <!-- Section 1: Score Summary -->
+        <div class="card score-hero">
+            <div class="score-circle">
+                <svg viewBox="0 0 180 180">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#a78bfa"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="circle-bg" cx="90" cy="90" r="80"/>
+                    <circle class="circle-fill" cx="90" cy="90" r="80"/>
+                </svg>
+                <div class="score-text">
+                    <div class="score-value">{{ data.evaluation.total_marks }}/{{ data.evaluation.max_total }}</div>
+                    <div class="score-label">marks scored</div>
+                </div>
+            </div>
+
+            {% set grade = data.evaluation.grade %}
+            {% set grade_class = 'grade-Aplus' if grade == 'A+' else 'grade-' + grade %}
+            <div class="grade-badge {{ grade_class }}">Grade {{ grade }}</div>
+            <p class="text-muted mt-1">{{ data.evaluation.percentage }}% • {{ data.student_info.name }} • {{ data.student_info.roll_no }}</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- Section 2: Score Breakdown Table -->
+            <div class="card section">
+                <div class="card-header">
+                    <div class="icon">📊</div>
+                    <div>
+                        <h2>Score Breakdown</h2>
+                    </div>
+                </div>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Criterion</th>
+                            <th>Level</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in data.evaluation.sub_criteria_results %}
+                        <tr>
+                            <td>{{ result.step_no }}</td>
+                            <td>{{ result.criterion[:60] }}{% if result.criterion|length > 60 %}...{% endif %}</td>
+                            <td><span class="tag tag-blue">{{ result.blooms_level[:3] }}</span></td>
+                            <td>{{ result.marks_awarded }}/{{ result.max_marks }}</td>
+                            <td>
+                                {% if result.marks_awarded == result.max_marks %}
+                                <span class="status-full">✓ Full</span>
+                                {% elif result.marks_awarded > 0 %}
+                                <span class="status-partial">◐ Partial</span>
+                                {% else %}
+                                <span class="status-missed">✕ Missed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Section 3: Score Chart -->
+            <div class="card section">
+                <div class="card-header">
+                    <div class="icon">📈</div>
+                    <div>
+                        <h2>Score Visualization</h2>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Detailed Feedback (XAI) -->
+        <div class="card section">
+            <div class="card-header">
+                <div class="icon">💡</div>
+                <div>
+                    <h2>Detailed Feedback</h2>
+                    <p>Click each step to see the detailed explanation</p>
+                </div>
+            </div>
+
+            {% for summary in data.xai.step_summaries %}
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="flex" style="gap: 10px; align-items: center;">
+                        <span class="tag tag-blue">Step {{ summary.step_no }}</span>
+                        {% if data.evaluation.sub_criteria_results[loop.index0].marks_awarded == data.evaluation.sub_criteria_results[loop.index0].max_marks %}
+                        <span class="tag tag-green">Full Marks</span>
+                        {% elif data.evaluation.sub_criteria_results[loop.index0].marks_awarded > 0 %}
+                        <span class="tag" style="background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(245,158,11,0.2);">Partial</span>
+                        {% else %}
+                        <span class="tag tag-red">Missed</span>
+                        {% endif %}
+                        <span style="font-size: 0.9rem;">{{ data.evaluation.sub_criteria_results[loop.index0].criterion[:50] }}{% if data.evaluation.sub_criteria_results[loop.index0].criterion|length > 50 %}...{% endif %}</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <strong>Score:</strong> {{ data.evaluation.sub_criteria_results[loop.index0].marks_awarded }}/{{ data.evaluation.sub_criteria_results[loop.index0].max_marks }}
+                    </p>
+                    <p style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <strong>Reasoning:</strong> {{ data.evaluation.sub_criteria_results[loop.index0].reason }}
+                    </p>
+                    <p style="color: var(--text-primary); font-size: 0.9rem; line-height: 1.7;">
+                        {{ summary.summary }}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Overall Assessment -->
+            <div class="card mt-2" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.2);">
+                <h3 style="margin-bottom: 0.8rem; font-size: 1rem;">📋 Overall Assessment</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem;">
+                    {{ data.xai.answer_summary }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 5: Cognitive Gap Analysis -->
+        <div class="card section">
+            <div class="card-header">
+                <div class="icon">🧠</div>
+                <div>
+                    <h2>Cognitive Gap Analysis</h2>
+                    <p>Based on Bloom's Taxonomy</p>
+                </div>
+            </div>
+
+            <!-- Bloom's Taxonomy Meter -->
+            <div class="blooms-meter" id="bloomsMeter">
+                {% set blooms_order = ['Remember', 'Understand', 'Apply', 'Analyse', 'Evaluate', 'Create'] %}
+                {% set achieved = data.cognitive.highest_blooms_achieved %}
+                {% set achieved_idx = blooms_order.index(achieved) if achieved in blooms_order else 0 %}
+                {% for level in blooms_order %}
+                {% set idx = loop.index0 %}
+                <div class="blooms-level {% if idx < achieved_idx %}achieved{% endif %}{% if idx == achieved_idx %} active{% endif %}">
+                    {{ level }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="grid-2 mt-2">
+                <!-- Gap Type -->
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Gap Type</p>
+                    <p style="font-size: 1.1rem; font-weight: 600;
+                       color: {% if 'No' in data.cognitive.gap_type %}var(--success){% else %}var(--danger){% endif %};">
+                        {{ data.cognitive.gap_type }}
+                    </p>
+                </div>
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Highest Level Achieved</p>
+                    <p style="font-size: 1.1rem; font-weight: 600; color: var(--accent-primary);">
+                        {{ data.cognitive.highest_blooms_achieved }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid-2 mt-2">
+                <!-- Strong Areas -->
+                <div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--success);">✓ Strong Areas</h4>
+                    {% for area in data.cognitive.strong_areas %}
+                    <span class="tag tag-green">{{ area }}</span>
+                    {% endfor %}
+                    {% if not data.cognitive.strong_areas %}
+                    <p class="text-muted" style="font-size: 0.85rem;">No strong areas identified</p>
+                    {% endif %}
+                </div>
+
+                <!-- Weak Areas -->
+                <div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--danger);">✕ Areas for Improvement</h4>
+                    {% for area in data.cognitive.weak_areas %}
+                    <span class="tag tag-red">{{ area }}</span>
+                    {% endfor %}
+                    {% if not data.cognitive.weak_areas %}
+                    <p class="text-muted" style="font-size: 0.85rem;">No significant gaps found</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <h4 style="font-size: 0.95rem; margin: 1.5rem 0 0.8rem;">📝 Study Recommendations</h4>
+            {% for rec in data.cognitive.recommendations %}
+            <div class="recommendation-item">
+                <span class="rec-number">{{ loop.index }}</span>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">{{ rec }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Section 6: Extracted Text -->
+        <div class="card section">
+            <div class="card-header">
+                <div class="icon">📝</div>
+                <div>
+                    <h2>Extracted Answer</h2>
+                    <p>Confidence: {{ data.extraction.confidence }}%</p>
+                </div>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: var(--radius-sm); line-height: 1.8; font-size: 0.95rem; color: var(--text-secondary);">
+                {{ data.extraction.text }}
+            </div>
+            {% if data.extraction.diagram %}
+            <div class="mt-2">
+                <strong style="font-size: 0.9rem;">Diagram Description:</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.3rem;">{{ data.extraction.diagram }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Download Button -->
+        <div class="text-center mb-3">
+            <a href="/download/{{ data.eval_id }}" class="btn btn-primary btn-lg" id="downloadBtn">
+                📄 Download PDF Report
+            </a>
+            <br>
+            <a href="/student" class="btn btn-secondary mt-1">
+                Submit Another Answer
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>VisionGrade — Evaluation Results</p>
+            <p style="margin-top: 0.3rem;">Report ID: {{ data.eval_id }} • {{ data.completed_at[:10] if data.completed_at else '' }}</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+    <script>
+        // Initialize results page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate score circle
+            initScoreCircle({{ data.evaluation.percentage }});
+
+            // Initialize chart
+            const results = {{ data.evaluation.sub_criteria_results | tojson }};
+            initScoreChart(results);
+        });
+    </script>
+</body>
+</html>

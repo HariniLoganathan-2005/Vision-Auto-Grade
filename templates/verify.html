@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Extraction — VisionGrade</title>
+    <meta name="description" content="Review and correct the AI-extracted text from your answer sheet.">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">📝</div>
+            <span class="logo-text">VisionGrade</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/teacher">Teacher</a></li>
+            <li><a href="/student">Student</a></li>
+        </ul>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Processing...</div>
+        <div class="loading-step"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container wide">
+        <div class="page-header">
+            <h1>🔍 Verify Extracted Text</h1>
+            <p>The AI extracted your handwriting with medium confidence. Please review and correct any misread words below.</p>
+        </div>
+
+        <!-- Confidence Alert -->
+        <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+            <span>⚠️</span>
+            <span>
+                <strong>Confidence Score: {{ data.extraction.confidence_score }}%</strong> — 
+                Some words may have been misread. Please check the highlighted text and make corrections if needed.
+            </span>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <input type="hidden" id="evalId" value="{{ data.eval_id }}">
+
+        <div class="verify-container">
+            <!-- Left: Original Image -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">📸</div>
+                    <div>
+                        <h2>Original Image</h2>
+                        <p>Your uploaded answer sheet</p>
+                    </div>
+                </div>
+                <img src="/uploads/{{ data.eval_id }}.{{ data.image_path.split('.')[-1] }}" 
+                     alt="Original answer sheet" 
+                     class="verify-image"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML += '<p class=text-muted>Image preview not available</p>';">
+            </div>
+
+            <!-- Right: Extracted Text -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">📝</div>
+                    <div>
+                        <h2>Extracted Text</h2>
+                        <p>Review and correct any errors</p>
+                    </div>
+                </div>
+
+                {% if data.extraction.uncertain_words %}
+                <div class="mb-2">
+                    <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 0.5rem;">Uncertain words detected:</p>
+                    {% for word in data.extraction.uncertain_words %}
+                    <span class="tag tag-red">{{ word }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <textarea id="correctedText" class="extracted-text-area" 
+                          style="width: 100%; min-height: 350px; font-size: 0.95rem;">{{ data.extraction.extracted_text }}</textarea>
+
+                <p class="hint mt-1">Edit any misread words directly in the text above. The evaluation will use this corrected version.</p>
+
+                <button class="btn btn-success btn-lg btn-block mt-2" onclick="submitVerification()">
+                    ✅ Confirm & Evaluate
+                </button>
+
+                <a href="/student" class="btn btn-secondary btn-block mt-1" style="text-align: center;">
+                    📸 Re-upload Image
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>VisionGrade — Text Verification</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

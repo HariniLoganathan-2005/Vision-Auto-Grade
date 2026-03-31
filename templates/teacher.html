@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Portal — VisionGrade</title>
+    <meta name="description" content="Set up exam questions and marking schemes for AI-powered evaluation.">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">📝</div>
+            <span class="logo-text">VisionGrade</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/teacher" class="active">Teacher</a></li>
+            <li><a href="/student">Student</a></li>
+        </ul>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Processing...</div>
+        <div class="loading-step"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="page-header">
+            <h1>👨‍🏫 Teacher Portal</h1>
+            <p>Define your question, answer key, and marking scheme. VisionGrade will evaluate student submissions using your rubric.</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <div class="card" id="teacherForm" style="max-width: 750px; margin: 0 auto;">
+            <form onsubmit="submitTeacherForm(event)">
+                <!-- Subject -->
+                <div class="form-group">
+                    <label for="subject">📚 Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select subject...</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="History">History</option>
+                        <option value="Geography">Geography</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="English">English</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Question -->
+                <div class="form-group">
+                    <label for="question">❓ Question</label>
+                    <textarea id="question" rows="3" placeholder="Enter the exam question here..." required></textarea>
+                </div>
+
+                <!-- Answer Key -->
+                <div class="form-group">
+                    <label for="answerKey">✅ Answer Key / Model Answer</label>
+                    <textarea id="answerKey" rows="5" placeholder="Enter the complete model answer here..." required></textarea>
+                    <p class="hint">Write the ideal answer. The AI will use this to evaluate student responses semantically.</p>
+                </div>
+
+                <!-- Total Marks -->
+                <div class="form-group">
+                    <label for="totalMarks">🏆 Total Marks</label>
+                    <input type="number" id="totalMarks" min="1" max="100" placeholder="e.g., 10" required />
+                </div>
+
+                <!-- Steps Section -->
+                <div class="form-group">
+                    <div class="flex-between">
+                        <label>📋 Marking Steps (Optional)</label>
+                        <button type="button" class="btn btn-secondary" onclick="addStep()" style="padding: 0.4rem 1rem; font-size: 0.85rem;">
+                            + Add Step
+                        </button>
+                    </div>
+                    <p class="hint">Optionally define specific marking steps. If not provided, VisionGrade will automatically decompose the rubric.</p>
+                    <div class="steps-container" id="stepsContainer"></div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">
+                    🚀 Save Rubric & Generate ID
+                </button>
+            </form>
+        </div>
+
+        <!-- Rubric Result (shown after submit) -->
+        <div id="rubricResult" style="max-width: 750px; margin: 0 auto;"></div>
+
+        <div class="footer">
+            <p>VisionGrade — Teacher Portal</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

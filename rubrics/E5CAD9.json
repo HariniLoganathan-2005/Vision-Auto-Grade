@@ -1,0 +1,9 @@
+{
+  "rubric_id": "E5CAD9",
+  "subject": "Computer Science",
+  "question": "what is addressing mode?",
+  "answer_key": "Addressing mode in assembly language specifies how and where the operand (data) is obtained for an instruction.\nIt defines whether the data is in a register, memory location, or given directly in the instruction.\nExamples include immediate, register, direct, and indirect addressing modes.",
+  "total_marks": 2,
+  "steps": [],
+  "created_at": "2026-03-31T22:18:32.359428"
+}

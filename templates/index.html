@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionGrade — AI Paper Evaluator</title>
+    <meta name="description" content="VisionGrade: Semantic Confidence-Aware Paper Evaluator. Automated handwritten exam evaluation using Vision Language Models and LLMs.">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">📝</div>
+            <span class="logo-text">VisionGrade</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/teacher">Teacher</a></li>
+            <li><a href="/student">Student</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="page-header" style="margin-top: 2rem;">
+            <h1>VisionGrade</h1>
+            <p style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text-primary); font-weight: 300;">
+                Semantic Confidence-Aware Paper Evaluator
+            </p>
+            <p>
+                AI-powered handwritten exam evaluation that understands <em>meaning</em>, not just keywords.
+                Fair, transparent, and explainable grading — in minutes.
+            </p>
+        </div>
+
+        <!-- Feature Tags -->
+        <div class="text-center mb-3">
+            <span class="tag tag-blue">🔍 Handwriting Recognition</span>
+            <span class="tag tag-blue">🧠 Semantic Evaluation</span>
+            <span class="tag tag-blue">📊 Bloom's Taxonomy</span>
+            <span class="tag tag-blue">💡 Explainable AI</span>
+            <span class="tag tag-blue">📄 PDF Reports</span>
+        </div>
+
+        <!-- Role Cards -->
+        <div class="role-cards">
+            <a href="/teacher" class="card role-card" id="teacherCard">
+                <span class="role-icon">👨‍🏫</span>
+                <h3>I am a Teacher</h3>
+                <p>Set up questions, define marking schemes, and let AI handle the evaluation. Get consistent, fair grading every time.</p>
+                <div class="mt-2">
+                    <span class="btn btn-primary">Open Teacher Portal →</span>
+                </div>
+            </a>
+
+            <a href="/student" class="card role-card" id="studentCard">
+                <span class="role-icon">👨‍🎓</span>
+                <h3>I am a Student</h3>
+                <p>Upload your handwritten answer sheet and receive instant evaluation with detailed feedback and personalised study recommendations.</p>
+                <div class="mt-2">
+                    <span class="btn btn-primary">Open Student Portal →</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- How it Works -->
+        <div class="card mt-3" style="text-align: center;">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.4rem;">How VisionGrade Works</h2>
+            <div class="grid-3">
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📸</div>
+                    <h4 style="margin-bottom: 0.3rem;">1. Capture</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">Student uploads a photo of their handwritten answer sheet</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤖</div>
+                    <h4 style="margin-bottom: 0.3rem;">2. Analyse</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">AI reads handwriting, evaluates meaning, and generates explanations</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                    <h4 style="margin-bottom: 0.3rem;">3. Report</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">Receive detailed results with cognitive gap analysis and study recommendations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Novelties -->
+        <div class="card mt-2" style="text-align: center;">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.4rem;">✨ Key Innovations</h2>
+            <div class="grid-2" style="text-align: left;">
+                <div style="padding: 1rem; border-left: 3px solid var(--accent-primary);">
+                    <h4>Confidence-Based Self-Correction</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">AI rates its own confidence and triggers human verification for uncertain extractions</p>
+                </div>
+                <div style="padding: 1rem; border-left: 3px solid var(--success);">
+                    <h4>Semantic Understanding</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">Evaluates conceptual meaning — awards marks for correct ideas expressed differently</p>
+                </div>
+                <div style="padding: 1rem; border-left: 3px solid var(--warning);">
+                    <h4>Three-Level Explainable AI</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">Every mark decision has a justification at criterion, step, and answer level</p>
+                </div>
+                <div style="padding: 1rem; border-left: 3px solid var(--info);">
+                    <h4>Bloom's Cognitive Gap Analysis</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">Maps performance to Bloom's Taxonomy and generates personalised study plans</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>VisionGrade — Semantic Confidence-Aware Paper Evaluator</p>
+            <p style="margin-top: 0.3rem;">Built with Gemini Vision + Llama 3.1 • 100% Free Infrastructure</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

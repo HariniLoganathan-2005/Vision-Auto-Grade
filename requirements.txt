@@ -1,0 +1,9 @@
+flask
+flask-cors
+pillow
+opencv-python
+groq
+google-generativeai
+requests
+fpdf2
+python-dotenv

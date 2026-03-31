@@ -1,0 +1,111 @@
+{
+  "eval_id": "E2E5E25C",
+  "student_info": {
+    "name": "HARINI L",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "6828CE",
+  "extraction": {
+    "text": "Addressing mode :- \n\nAddressing modes define how the cpu accesses operands(data) required by an instruction. ARM supports several addressing modes to handle data efficiently in registers and memory \n\n1) Immediate Addressing mode :- \nThe operand is given directly inside the instruction \nEg:- MOV Ro,#5 \n\n2) Register Addressing mode :- \nThe operand is taken from another register \nEg:- MOV R1, R2 \n\n3) Register Indirect Addressing \nThe register contains a memory address where the operand is stored \nEg:- LDR Ro,[R1] \n\n4) Base + offset addressing :- \nThe address is computed by adding an offset to a base register \nEg:- LDR Ro, [R1,#4] \n\n5) Preindexed Addressing :- \nOffset is added before accessing memory and optionally writeback \nEg:- LDR Ro1 [R1#4]!",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define what addressing modes are in assembly language",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain how addressing modes help an instruction find its operand",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student has demonstrated a clear understanding of addressing modes in assembly language, listing and explaining five different modes with relevant examples, conveying the core concept correctly."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student has demonstrated a clear understanding of how addressing modes help an instruction find its operand, explaining each mode with examples and conveying the core concept correctly."
+      }
+    ],
+    "total_marks": 2,
+    "max_total": 2,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks": "1/1",
+        "explanation": "The student has demonstrated a clear understanding of addressing modes in assembly language, listing and explaining five different modes with relevant examples, conveying the core concept correctly."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand",
+        "marks": "1/1",
+        "explanation": "The student has demonstrated a clear understanding of how addressing modes help an instruction find its operand, explaining each mode with examples and conveying the core concept correctly."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You demonstrated a clear understanding of addressing modes in assembly language, listing and explaining five different modes with relevant examples. Your explanation conveyed the core concept correctly, showing that you have a solid grasp of this fundamental concept. To further improve, consider exploring more complex scenarios or edge cases to deepen your understanding."
+      },
+      {
+        "step_no": 2,
+        "summary": "Your explanation of how addressing modes help an instruction find its operand was clear and concise, with each mode explained with examples. You effectively conveyed the core concept, showing that you have a good understanding of this important aspect of assembly language. To take your knowledge to the next level, think about how addressing modes interact with other components of the assembly language, such as data types and memory management."
+      }
+    ],
+    "answer_summary": "The student has demonstrated a comprehensive understanding of addressing modes in assembly language, showcasing a clear grasp of the core concept and its significance in CPU operations. Key strengths include the ability to define and explain various addressing modes, such as Immediate, Register, and Register Indirect, with relevant examples. However, the student's response only covers three addressing modes, indicating a potential knowledge gap in the remaining modes. To further enhance their understanding, it would be beneficial for the student to explore and explain additional addressing modes, such as Program Counter Relative and Indexed Indirect. Nevertheless, their strong foundation in this topic and clear explanations make them well-prepared for further exploration and application of addressing modes in assembly language."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying addressing modes to real-world scenarios",
+      "Writing assembly language code using different addressing modes"
+    ],
+    "strong_areas": [
+      "Defining and explaining addressing modes in assembly language",
+      "Understanding how addressing modes help an instruction find its operand"
+    ],
+    "recommendations": [
+      "Practice writing assembly language code using different addressing modes to improve application skills.",
+      "Engage with real-world scenarios or case studies that require the application of addressing modes to deepen understanding.",
+      "Review and analyze existing assembly language code to identify and apply addressing modes effectively."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "e:\\VisionGrade\\reports\\E2E5E25C.pdf",
+  "status": "completed",
+  "completed_at": "2026-03-31T22:25:05.113163"
+}

@@ -1,0 +1,108 @@
+{
+  "eval_id": "4F37B30E",
+  "student_info": {
+    "name": "HARINI L",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "1A6AA9",
+  "extraction": {
+    "text": "Addressing mode :- \n\nAddressing modes detine how the cpu accesses operands(data) required by an Instruction. ARM supports several addressing modes to handle data efficiently in registers and memory",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define addressing mode in assembly language",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain how addressing mode specifies operand location",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define addressing mode in assembly language",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student has demonstrated a partial understanding of the concept of addressing mode in assembly language, correctly identifying its purpose and mentioning ARM's support for multiple addressing modes, but lacks clarity and detail in their explanation."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing mode specifies operand location",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student has demonstrated a partial understanding of the concept, explaining that addressing mode determines how the CPU accesses operands, but lacks specific details on how it specifies operand location."
+      }
+    ],
+    "total_marks": 0,
+    "max_total": 2,
+    "percentage": 0.0,
+    "grade": "F"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define addressing mode in assembly language",
+        "marks": "0/1",
+        "explanation": "The student has demonstrated a partial understanding of the concept of addressing mode in assembly language, correctly identifying its purpose and mentioning ARM's support for multiple addressing modes, but lacks clarity and detail in their explanation."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing mode specifies operand location",
+        "marks": "0/1",
+        "explanation": "The student has demonstrated a partial understanding of the concept, explaining that addressing mode determines how the CPU accesses operands, but lacks specific details on how it specifies operand location."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You correctly identified the purpose of addressing mode in assembly language and mentioned ARM's support for multiple addressing modes. However, you lacked clarity and detail in your explanation, which affected your score. To improve, focus on providing a clear and concise explanation of addressing mode, including its different types and how they work."
+      },
+      {
+        "step_no": 2,
+        "summary": "You demonstrated a partial understanding of how addressing mode specifies operand location, explaining that it determines how the CPU accesses operands. However, you missed providing specific details on how addressing mode actually specifies operand location, which is an important concept to grasp. To fill this gap, review how different addressing modes (such as register, immediate, and memory) specify operand location."
+      }
+    ],
+    "answer_summary": "Your response demonstrates a good start in understanding the concept of addressing modes in assembly language, particularly in recognizing the purpose and ARM's support for multiple addressing modes. You have shown potential in identifying the role of addressing modes in accessing operands, which is a crucial aspect of CPU functionality. However, to excel in this topic, it is essential to provide more clarity and detail in your explanations, particularly in explaining how addressing modes specify operand location. To improve, focus on elaborating on the specific mechanisms and nuances involved in addressing modes, and you will be well on your way to mastering this complex subject. With practice and dedication, I am confident that you will develop a deeper understanding of addressing modes and excel in this area."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Defining addressing mode in assembly language",
+      "Explaining how addressing mode specifies operand location"
+    ],
+    "strong_areas": [],
+    "recommendations": [
+      "Practice applying addressing modes in assembly language by working on sample problems and exercises.",
+      "Review and understand the specific details of how addressing mode specifies operand location, including examples and case studies.",
+      "Develop a deeper understanding of the concepts by creating and explaining your own examples of addressing modes in assembly language."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      }
+    }
+  },
+  "pdf_path": "e:\\VisionGrade\\reports\\4F37B30E.pdf",
+  "status": "completed",
+  "completed_at": "2026-03-31T22:19:21.982266"
+}

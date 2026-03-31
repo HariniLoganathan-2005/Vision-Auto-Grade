@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal — VisionGrade</title>
+    <meta name="description" content="Upload your handwritten answer sheet for AI-powered evaluation.">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">📝</div>
+            <span class="logo-text">VisionGrade</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/teacher">Teacher</a></li>
+            <li><a href="/student" class="active">Student</a></li>
+        </ul>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Processing...</div>
+        <div class="loading-step"></div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="page-header">
+            <h1>👨‍🎓 Student Portal</h1>
+            <p>Upload your handwritten answer sheet for instant AI-powered evaluation with detailed feedback.</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <div class="card" style="max-width: 700px; margin: 0 auto;">
+            <form id="studentForm">
+                <div class="grid-2">
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label for="name">👤 Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+                    </div>
+
+                    <!-- Roll Number -->
+                    <div class="form-group">
+                        <label for="rollNo">🔢 Roll Number</label>
+                        <input type="text" id="rollNo" name="roll_no" placeholder="Enter your roll number" required />
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Subject -->
+                    <div class="form-group">
+                        <label for="subject">📚 Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select subject...</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="History">History</option>
+                            <option value="Geography">Geography</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="English">English</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Rubric ID -->
+                    <div class="form-group">
+                        <label for="rubricId">🔑 Rubric ID</label>
+                        <input type="text" id="rubricId" name="rubric_id" placeholder="Enter the ID from your teacher"
+                               style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;" required />
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label>📸 Answer Sheet Photo</label>
+                    <div class="file-upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" name="image" accept="image/*" required />
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">
+                            <strong>Click to upload</strong> or drag and drop
+                        </div>
+                        <div class="upload-hint">PNG, JPG, JPEG up to 16MB</div>
+                    </div>
+                    <img id="imagePreview" class="image-preview" alt="Preview" />
+                </div>
+
+                <!-- Tips -->
+                <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                    <span>💡</span>
+                    <span><strong>Tips for best results:</strong> Ensure good lighting, hold camera steady, capture the full page, and write clearly.</span>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    🚀 Submit for Evaluation
+                </button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>VisionGrade — Student Portal</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
