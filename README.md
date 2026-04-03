@@ -1,4 +1,4 @@
-# SCAPE — Semantic Confidence-Aware Paper Evaluator
+# Vision Grade — Semantic Confidence-Aware Paper Evaluator
 ### Full Implementation Plan
 
 ---
@@ -25,7 +25,7 @@
 
 ## 1. Project Overview
 
-SCAPE is an end-to-end automated handwritten exam evaluation system that combines a Vision Language Model (VLM) and a Large Language Model (LLM) in a dual-pipeline architecture. The system evaluates student handwritten answer scripts through eight sequential modules — from image quality verification to personalised cognitive gap analysis — without requiring any GPU infrastructure.
+Vision Grade is an end-to-end automated handwritten exam evaluation system that combines a Vision Language Model (VLM) and a Large Language Model (LLM) in a dual-pipeline architecture. The system evaluates student handwritten answer scripts through eight sequential modules — from image quality verification to personalised cognitive gap analysis — without requiring any GPU infrastructure.
 
 ### Problem Statement
 
@@ -65,8 +65,8 @@ Marks per step              →     Student Name + Roll No
                        │ Pass
                        ↓
             ┌───────────────────────┐
-            │  M2: VLM Extraction   │  LLaVA 1.6
-            │  (LLaVA 1.6)          │  HuggingFace Inference API
+            │  M2: VLM Extraction   │   Llama 3.1 8B
+            │  Decomposer           │  Groq API
             └──────────┬────────────┘
                        │ Text + Confidence Score C
                        ↓
@@ -115,7 +115,7 @@ Marks per step              →     Student Name + Roll No
 | Language | Python | 3.13+ | Free |
 | Web Framework | Flask | Latest | Free |
 | VLM Model | LLaVA 1.6 | 1.6 | Free |
-| VLM Host | HuggingFace Inference API | — | Free |
+| VLM Host | Groq API | — | Free |
 | LLM Model | Llama 3.1 8B | 8B | Free |
 | LLM Host | Groq API | — | Free |
 | Image Processing | OpenCV | 4.8 | Free |
@@ -141,14 +141,7 @@ Git (optional)       → For version control
 
 ### API Keys Required (Both Free)
 
-**Key 1 — HuggingFace (for LLaVA 1.6)**
-```
-1. Go to huggingface.co
-2. Click Sign Up → Create free account
-3. Go to Settings → Access Tokens
-4. Click New Token → Name it "scape"
-5. Copy the token → save it safely
-```
+
 
 **Key 2 — Groq (for Llama 3.1)**
 ```
@@ -172,8 +165,8 @@ python --version
 ### Step 1: Create Project Folder
 ```bash
 # Create and navigate to project folder
-mkdir scape
-cd scape
+mkdir visionGrade
+cd VisionGrade
 
 # Create virtual environment
 python -m venv venv
@@ -205,7 +198,7 @@ pip install python-dotenv
 # Create .env file in root folder
 # Add your API keys:
 
-HUGGINGFACE_API_KEY=your_huggingface_key_here
+
 GROQ_API_KEY=your_groq_key_here
 ```
 
@@ -302,7 +295,7 @@ Output → {"status": "pass"} or
 Input  → Image file path
 Process→
   1. Convert image to base64
-  2. Send to HuggingFace Inference API
+  2. Send to Groq Inference API
   3. Use structured prompt (see below)
   4. Parse JSON response
 
