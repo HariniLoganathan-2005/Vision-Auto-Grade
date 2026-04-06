@@ -1,0 +1,14 @@
+{
+  "rubric_id": "76B9AD",
+  "subject": "Computer Science",
+  "question": "why we need Deep Learning?",
+  "answer_key": "1. Learning Complex Patterns\n\nDeep learning can model highly complex relationships in data that traditional algorithms cannot handle effectively, especially in images, speech, and text.\n\n2. Automatic Feature Extraction\n\nUnlike traditional machine learning, deep learning automatically extracts important features from raw data, reducing the need for manual effort.\n\n3. High Accuracy in Real-world Applications\n\nIt provides high performance in tasks like image recognition, natural language processing, and medical diagnosis.\n\n4. Works Well with Big Data\n\nDeep learning models improve as the size of data increases, making them suitable for large-scale applications.",
+  "total_marks": 4,
+  "steps": [
+    {
+      "description": "give the mark if they have an understanding itself",
+      "marks": 2
+    }
+  ],
+  "created_at": "2026-04-03T16:02:53.776372"
+}

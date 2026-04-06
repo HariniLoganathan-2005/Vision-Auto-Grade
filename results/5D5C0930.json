@@ -1,0 +1,111 @@
+{
+  "eval_id": "5D5C0930",
+  "student_info": {
+    "name": "Harini",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "6828CE",
+  "extraction": {
+    "text": "1.) deadlock \nA Deadlock is a condition where the process got stuck in a loop Became of some process waiting for the other to release resources.",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define what addressing modes are in assembly language",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student shows a partial understanding of the concept of addressing modes in assembly language, even though it's not directly related to the question asked. They demonstrate an understanding of a related concept (deadlock) which implies some knowledge of process states and resource management."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student shows a reasonable understanding of the concept of addressing modes and how they help an instruction find its operand, even if the explanation is incomplete and informal."
+      }
+    ],
+    "total_marks": 2,
+    "max_total": 2,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks": "1/1",
+        "explanation": "The student shows a partial understanding of the concept of addressing modes in assembly language, even though it's not directly related to the question asked. They demonstrate an understanding of a related concept (deadlock) which implies some knowledge of process states and resource management."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+        "marks": "1/1",
+        "explanation": "The student shows a reasonable understanding of the concept of addressing modes and how they help an instruction find its operand, even if the explanation is incomplete and informal."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You demonstrated a partial understanding of addressing modes in assembly language, showing that you have some knowledge of related concepts like process states and resource management. However, you didn't directly address the question asked, which is a key concept in this topic. To improve, focus on clearly defining addressing modes and their role in assembly language."
+      },
+      {
+        "step_no": 2,
+        "summary": "You showed a reasonable understanding of how addressing modes help an instruction find its operand, which is a crucial aspect of assembly language programming. However, your explanation was incomplete and informal, which affected the clarity of your answer. To excel, make sure to provide detailed and formal explanations for each concept."
+      }
+    ],
+    "answer_summary": "This student demonstrates a strong understanding of the concept of deadlock, showcasing a clear and concise definition, which indicates a solid grasp of process states and resource management. However, the student's response falls short in addressing the specific question about addressing modes in assembly language, revealing a primary knowledge gap in this area. Despite this, the student's ability to explain how addressing modes help an instruction find its operand shows promise, highlighting a key strength in their analytical thinking. To further improve, the student should focus on developing a more comprehensive understanding of addressing modes and their application in assembly language, which will be essential for success in this field. With continued practice and dedication, I am confident that this student will excel in their studies and make significant progress in their academic journey."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying addressing modes to real-world scenarios",
+      "Completing explanations of complex concepts"
+    ],
+    "strong_areas": [
+      "Recalling basic facts about addressing modes",
+      "Understanding the concept of addressing modes and how they help an instruction find its operand"
+    ],
+    "recommendations": [
+      "Practice applying addressing modes to real-world scenarios through case studies or project-based learning.",
+      "Develop a habit of providing complete and formal explanations of complex concepts, including examples and supporting evidence.",
+      "Engage in peer review and self-assessment to identify areas for improvement in applying and analyzing concepts."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "e:\\VisionGrade\\reports\\5D5C0930.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-02T16:58:00.298425"
+}

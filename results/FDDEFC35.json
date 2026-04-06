@@ -1,0 +1,108 @@
+{
+  "eval_id": "FDDEFC35",
+  "student_info": {
+    "name": "HARINI L",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "60FDAA",
+  "extraction": {
+    "text": "(i) Deadlock: \nDeadlock is a process where, resource lock.",
+    "diagram": "No diagrams found",
+    "confidence": 95
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define a deadlock in an operating system context",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Identify the key characteristics of a deadlock (i.e., two or more processes waiting for each other to release a resource)",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define a deadlock in an operating system context",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "Student's answer does not mention or imply the concept of a deadlock in an operating system context."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Identify the key characteristics of a deadlock (i.e., two or more processes waiting for each other to release a resource)",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "Student's answer does not mention or imply the key characteristics of a deadlock, such as multiple processes waiting for each other to release a resource."
+      }
+    ],
+    "total_marks": 0,
+    "max_total": 2,
+    "percentage": 0.0,
+    "grade": "F"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define a deadlock in an operating system context",
+        "marks": "0/1",
+        "explanation": "Student's answer does not mention or imply the concept of a deadlock in an operating system context."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Identify the key characteristics of a deadlock (i.e., two or more processes waiting for each other to release a resource)",
+        "marks": "0/1",
+        "explanation": "Student's answer does not mention or imply the key characteristics of a deadlock, such as multiple processes waiting for each other to release a resource."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You didn't mention or imply the concept of a deadlock in an operating system context. This suggests that you may need to review the definition of a deadlock and its relevance in operating systems. Understanding this concept is crucial for the next steps in the task."
+      },
+      {
+        "step_no": 2,
+        "summary": "You didn't identify the key characteristics of a deadlock, such as multiple processes waiting for each other to release a resource. This indicates that you may need to review the essential features of a deadlock. Focusing on these characteristics will help you build a strong foundation for the rest of the task."
+      }
+    ],
+    "answer_summary": "While this student demonstrated some effort in addressing the topic of deadlock, their overall conceptual coverage of the topic falls short. Unfortunately, they failed to demonstrate a clear understanding of the definition and key characteristics of a deadlock, as evident from their incomplete and inaccurate response. A key strength of this student is their willingness to attempt the question, however, their response lacked depth and clarity. To improve, this student should focus on developing a more comprehensive understanding of the topic, particularly in terms of defining and identifying the key characteristics of a deadlock. With further practice and review, I am confident that this student will be able to demonstrate a stronger grasp of this concept."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Defining a deadlock in an operating system context",
+      "Identifying the key characteristics of a deadlock"
+    ],
+    "strong_areas": [],
+    "recommendations": [
+      "Practice applying the concept of deadlock to real-world scenarios to improve understanding and application.",
+      "Review and practice identifying key characteristics of a deadlock, such as multiple processes waiting for each other to release a resource.",
+      "Engage in self-assessment and peer review to identify and address knowledge gaps in operating system concepts."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\FDDEFC35.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-06T17:46:19.090687"
+}

@@ -1,0 +1,164 @@
+{
+  "eval_id": "8FD95275",
+  "student_info": {
+    "name": "JENO P",
+    "roll_no": "23",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "Deep Learning Chapter-1 why DL ? Automatically Learns feature from raw data. DL works Best with unstructured data. DL Automatic Feature Extraction. while ML need manual FE. DL ML cannot handle very complex, range scale, & unstructured data efficiently. DL Find complex pattern un massive, unstructured Data (text, Im, audio) By Automatically extracting features & making highly accurate prediction. DL Achieves High Accuracy to solve complex problems Key Areas & CV NLP Healthcare Finance, etc",
+    "diagram": "A simple diagram or mind map is drawn with lines connecting 'Key Areas' to 'CV', 'NLP', and 'Healthcare'. The lines are thin and hand-drawn, and there are no detailed illustrations or complex charts.",
+    "confidence": 85
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a specific example of complex patterns that Deep Learning can model",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Explains how Deep Learning automatically extracts features from raw data",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Describes a real-world application where Deep Learning achieves high accuracy",
+      "marks": 1,
+      "blooms_level": "Apply"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student demonstrates a clear understanding of the main reasons for using Deep Learning, including automatic feature extraction, handling complex patterns, and high accuracy in real-world applications, even if the wording is informal and fragmented."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a specific example of complex patterns that Deep Learning can model",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates a clear understanding of Deep Learning's ability to model complex patterns, automatically extract features, and achieve high accuracy in various applications, conveyed through their written explanation and accompanying diagram."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Explains how Deep Learning automatically extracts features from raw data",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates a clear understanding of how Deep Learning automatically extracts features from raw data, conveying the same idea as the teacher's expected answer using different words and informal language."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Describes a real-world application where Deep Learning achieves high accuracy",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Apply",
+        "reason": "The student demonstrates a clear understanding of Deep Learning's capabilities, including automatic feature extraction, handling complex data, and achieving high accuracy in various applications, as shown in their written answer and diagram."
+      }
+    ],
+    "total_marks": 4,
+    "max_total": 4,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "1/1",
+        "explanation": "The student demonstrates a clear understanding of the main reasons for using Deep Learning, including automatic feature extraction, handling complex patterns, and high accuracy in real-world applications, even if the wording is informal and fragmented."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a specific example of complex patterns that Deep Learning can model",
+        "marks": "1/1",
+        "explanation": "The student demonstrates a clear understanding of Deep Learning's ability to model complex patterns, automatically extract features, and achieve high accuracy in various applications, conveyed through their written explanation and accompanying diagram."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Explains how Deep Learning automatically extracts features from raw data",
+        "marks": "1/1",
+        "explanation": "The student demonstrates a clear understanding of how Deep Learning automatically extracts features from raw data, conveying the same idea as the teacher's expected answer using different words and informal language."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Describes a real-world application where Deep Learning achieves high accuracy",
+        "marks": "1/1",
+        "explanation": "The student demonstrates a clear understanding of Deep Learning's capabilities, including automatic feature extraction, handling complex data, and achieving high accuracy in various applications, as shown in their written answer and diagram."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "The student demonstrated a clear understanding of the main reasons for using Deep Learning, including automatic feature extraction, handling complex patterns, and high accuracy in real-world applications. However, the student's explanation was informal and fragmented, which may have affected the clarity of their response. To improve, the student could work on presenting their ideas in a more organized and formal manner."
+      },
+      {
+        "step_no": 2,
+        "summary": "The student showed a strong understanding of Deep Learning's ability to model complex patterns and achieve high accuracy in various applications. They also provided a clear explanation to support their answer, which is a great skill to have. To further develop their skills, the student could focus on providing more specific examples to illustrate their points."
+      },
+      {
+        "step_no": 3,
+        "summary": "The student demonstrated a clear understanding of how Deep Learning automatically extracts features from raw data. Their explanation, although informal, conveyed the same idea as the teacher's expected answer. To improve, the student could work on using more formal language and providing additional details to support their explanation."
+      },
+      {
+        "step_no": 4,
+        "summary": "The student demonstrated a clear understanding of Deep Learning's capabilities, including automatic feature extraction, handling complex data, and achieving high accuracy in various applications. However, they could have provided more specific details about the real-world application they described, which would have made their response even stronger. To improve, the student could focus on providing more concrete examples to support their points."
+      }
+    ],
+    "answer_summary": "This student has demonstrated a comprehensive understanding of the fundamental concepts of Deep Learning, showcasing a clear grasp of its key benefits, including automatic feature extraction, handling complex patterns, and achieving high accuracy in various applications. Their response highlights notable strengths in explaining complex ideas in an informal yet effective manner, as well as their ability to provide specific examples and real-world applications. However, to further solidify their understanding, it would be beneficial for the student to delve deeper into the nuances of Deep Learning's limitations and potential challenges, particularly in comparison to traditional Machine Learning approaches. Nevertheless, their exceptional performance warrants encouragement and continued exploration of this fascinating field, where they can refine their skills and develop a more sophisticated understanding of its applications and implications."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Describing a real-world application where Deep Learning achieves high accuracy beyond a simple example",
+      "Explaining how Deep Learning can be applied in more complex scenarios"
+    ],
+    "strong_areas": [
+      "Recalling the main reasons for using Deep Learning",
+      "Understanding how Deep Learning automatically extracts features from raw data"
+    ],
+    "recommendations": [
+      "Practice applying Deep Learning concepts to real-world scenarios through case studies or projects.",
+      "Develop more complex examples of how Deep Learning can be used in various applications.",
+      "Focus on explaining technical concepts in a clear and concise manner, using formal language and avoiding informal language."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 2,
+        "awarded": 2
+      },
+      "Apply": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\8FD95275.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:14:21.006046"
+}

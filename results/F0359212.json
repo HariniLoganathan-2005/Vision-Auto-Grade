@@ -1,0 +1,174 @@
+{
+  "eval_id": "F0359212",
+  "student_info": {
+    "name": "HARINI L",
+    "roll_no": "13",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "1) Why Deep Learning :\n\n& Deep Learning Works with Raw Data & Images & Comp lex data effectively\n& DL support Automatic Feature extraction",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Explains the high accuracy of Deep Learning in real-world applications and its suitability for large-scale data",
+      "marks": 1,
+      "blooms_level": "Apply"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'",
+        "depth_detected": "surface",
+        "evidence": "& DL support Automatic Feature extraction"
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'",
+        "depth_detected": "surface",
+        "evidence": "& DL support Automatic Feature extraction"
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "Concept present. Depth: surface (35% credit). Evidence: 'DL support Automatic Feature extraction'",
+        "depth_detected": "surface",
+        "evidence": "DL support Automatic Feature extraction"
+      },
+      {
+        "step_no": 4,
+        "criterion": "Explains the high accuracy of Deep Learning in real-world applications and its suitability for large-scale data",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Apply",
+        "reason": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'",
+        "depth_detected": "surface",
+        "evidence": "& DL support Automatic Feature extraction"
+      }
+    ],
+    "total_marks": 0,
+    "max_total": 4,
+    "percentage": 0.0,
+    "grade": "F",
+    "depth_tier": "low",
+    "length_ratio": 0.25,
+    "word_count": 25
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "0/1",
+        "explanation": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'"
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+        "marks": "0/1",
+        "explanation": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'"
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+        "marks": "0/1",
+        "explanation": "Concept present. Depth: surface (35% credit). Evidence: 'DL support Automatic Feature extraction'"
+      },
+      {
+        "step_no": 4,
+        "criterion": "Explains the high accuracy of Deep Learning in real-world applications and its suitability for large-scale data",
+        "marks": "0/1",
+        "explanation": "Concept present. Depth: surface (35% credit). Evidence: '& DL support Automatic Feature extraction'"
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You correctly identified that Deep Learning supports automatic feature extraction. However, your explanation was brief and lacked depth. To improve, consider providing more details about how this feature extraction process enhances the overall performance of Deep Learning models."
+      },
+      {
+        "step_no": 2,
+        "summary": "You recognized that Deep Learning models complex patterns in data, but your explanation was limited to a surface-level understanding. To take it to the next level, think about how these models can be applied to real-world problems and the benefits they offer. This will help you demonstrate a deeper understanding of the concept."
+      },
+      {
+        "step_no": 3,
+        "summary": "You acknowledged that Deep Learning supports automatic feature extraction, but your explanation was again brief and lacked detail. To improve, consider explaining the benefits of this process, such as reduced manual effort and improved model accuracy. This will help you demonstrate a stronger understanding of the concept."
+      },
+      {
+        "step_no": 4,
+        "summary": "You correctly identified that Deep Learning is accurate in real-world applications and suitable for large-scale data, but your explanation was limited to a surface-level understanding. To take it to the next level, think about the specific scenarios where Deep Learning excels and the challenges it can address. This will help you demonstrate a deeper understanding of the concept and its applications."
+      }
+    ],
+    "answer_summary": "While the student demonstrates a basic understanding of the concept of Deep Learning, their response falls short in providing a comprehensive explanation of its capabilities and benefits. The student's attempt to address the topic is limited to a surface-level understanding, failing to delve into the intricacies of how Deep Learning models complex patterns in data or describes the automatic feature extraction process. One notable strength is the student's recognition of Deep Learning's ability to work with raw data and images, as well as its support for automatic feature extraction. However, to excel in this topic, the student needs to develop a deeper understanding of the underlying concepts and provide more detailed explanations to effectively address the criteria. With practice and further exploration of the subject, I am confident that the student will be able to provide more comprehensive and insightful responses."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Automatic feature extraction process in Deep Learning",
+      "Benefits of Deep Learning in real-world applications"
+    ],
+    "strong_areas": [
+      "Basic concepts of Deep Learning"
+    ],
+    "recommendations": [
+      "Provide more examples of Deep Learning applications to help the student understand how to apply the concepts.",
+      "Encourage the student to analyze case studies or real-world scenarios to develop their ability to apply Deep Learning concepts.",
+      "Have the student work on a project that requires them to apply Deep Learning concepts to a practical problem, such as image classification or natural language processing."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 0.0,
+        "total_marks": 2,
+        "awarded": 0
+      },
+      "Apply": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\F0359212.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T17:20:56.255077"
+}

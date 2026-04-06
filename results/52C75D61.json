@@ -1,0 +1,163 @@
+{
+  "eval_id": "52C75D61",
+  "student_info": {
+    "name": "demo",
+    "roll_no": "23",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "Deep Learning Chapter-1 why DL ? Automatically Learns feature from raw data. DL works Best with unstructured data. DL Automatic Feature Extraction. while ML need manual FE. DL ML cannot handle very complex, range scale, & unstructured data efficiently. DL Find complex pattern un massive, unstructured Data (text, Im, audio) By Automatically extracting features & making highly accurate prediction. DL Achieves High Accuracy to solve complex problems Key Areas & CV NLP Healthcare Finance, etc.",
+    "diagram": "A simple diagram is drawn with 'Key Areas' at the top, branching down to three areas: 'CV', 'NLP', and 'Healthcare'. There is a fourth line that appears to say 'Finance, etc.' but is not clearly connected to the others.",
+    "confidence": 85
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Evaluates the performance of Deep Learning in real-world applications and big data scenarios",
+      "marks": 1,
+      "blooms_level": "Evaluate"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student has demonstrated a good understanding of the main reason for using Deep Learning, highlighting its ability to automatically learn features from raw data and handle complex, unstructured data. However, the answer could be more concise and clear in its explanation."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates a partial understanding of how Deep Learning models complex patterns in data, but the explanation is somewhat fragmented and lacks clarity. The student correctly identifies that Deep Learning can automatically extract features from raw data and handle complex, unstructured data, but the explanation could be more detailed and cohesive."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates a partial understanding of the automatic feature extraction process in Deep Learning, mentioning that it 'Automatically Learns feature from raw data' and 'By Automatically extracting features'. However, the explanation is brief and lacks clarity on the specific mechanisms involved in this process. The diagram, although incomplete, attempts to illustrate the application of Deep Learning in various domains, which shows some understanding of the benefits of Deep Learning."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications and big data scenarios",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Evaluate",
+        "reason": "The student demonstrates a partial understanding of the concept, correctly identifying the strengths of Deep Learning in handling unstructured data and automatically extracting features, but lacks clarity and specificity in their explanation, particularly in distinguishing between Deep Learning and Machine Learning."
+      }
+    ],
+    "total_marks": 0,
+    "max_total": 4,
+    "percentage": 0.0,
+    "grade": "F"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "0/1",
+        "explanation": "The student has demonstrated a good understanding of the main reason for using Deep Learning, highlighting its ability to automatically learn features from raw data and handle complex, unstructured data. However, the answer could be more concise and clear in its explanation."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns in data",
+        "marks": "0/1",
+        "explanation": "The student demonstrates a partial understanding of how Deep Learning models complex patterns in data, but the explanation is somewhat fragmented and lacks clarity. The student correctly identifies that Deep Learning can automatically extract features from raw data and handle complex, unstructured data, but the explanation could be more detailed and cohesive."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning and its benefits",
+        "marks": "0/1",
+        "explanation": "The student demonstrates a partial understanding of the automatic feature extraction process in Deep Learning, mentioning that it 'Automatically Learns feature from raw data' and 'By Automatically extracting features'. However, the explanation is brief and lacks clarity on the specific mechanisms involved in this process. The diagram, although incomplete, attempts to illustrate the application of Deep Learning in various domains, which shows some understanding of the benefits of Deep Learning."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications and big data scenarios",
+        "marks": "0/1",
+        "explanation": "The student demonstrates a partial understanding of the concept, correctly identifying the strengths of Deep Learning in handling unstructured data and automatically extracting features, but lacks clarity and specificity in their explanation, particularly in distinguishing between Deep Learning and Machine Learning."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You correctly identified the main reason for using Deep Learning as its ability to automatically learn features from raw data and handle complex, unstructured data. However, your explanation could be more concise and clear. This is a great start, and with a bit more clarity, you'll be able to effectively communicate your ideas."
+      },
+      {
+        "step_no": 2,
+        "summary": "You demonstrated a partial understanding of how Deep Learning models complex patterns in data, correctly identifying its ability to automatically extract features from raw data and handle complex, unstructured data. However, your explanation was somewhat fragmented and lacked clarity. To improve, focus on providing a more detailed and cohesive explanation."
+      },
+      {
+        "step_no": 3,
+        "summary": "You partially understood the automatic feature extraction process in Deep Learning, mentioning its ability to automatically learn features from raw data. However, your explanation was brief and lacked clarity on the specific mechanisms involved. Additionally, your diagram showed some understanding of the benefits of Deep Learning in various domains, but it was incomplete. Keep working on clarifying these concepts!"
+      },
+      {
+        "step_no": 4,
+        "summary": "You correctly identified the strengths of Deep Learning in handling unstructured data and automatically extracting features. However, your explanation lacked clarity and specificity, particularly in distinguishing between Deep Learning and Machine Learning. To improve, focus on providing a more detailed and clear evaluation of Deep Learning's performance in real-world applications and big data scenarios."
+      }
+    ],
+    "answer_summary": "The student scored 0/4 (0.0%). Grade: F. Please review the step-by-step feedback for detailed analysis."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Automatic feature extraction process in Deep Learning",
+      "Distinguishing between Deep Learning and Machine Learning"
+    ],
+    "strong_areas": [
+      "Understanding of Deep Learning's ability to handle complex, unstructured data"
+    ],
+    "recommendations": [
+      "Practice applying Deep Learning concepts to real-world scenarios through case studies or projects.",
+      "Focus on developing clear and concise explanations of complex concepts, such as automatic feature extraction and the benefits of Deep Learning.",
+      "Review and differentiate between Deep Learning and Machine Learning to improve evaluation skills."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 0.0,
+        "total_marks": 2,
+        "awarded": 0
+      },
+      "Evaluate": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\52C75D61.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:04:22.210316"
+}

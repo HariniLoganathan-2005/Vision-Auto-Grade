@@ -1,0 +1,164 @@
+{
+  "eval_id": "9ECD3E32",
+  "student_info": {
+    "name": "db",
+    "roll_no": "13",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "1) Why Deep Learning :\n\n& Deep Learning Works with Raw Data & Images & Comp lex data effectively\n& DL support Automatic Feature extraction",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Describes the automatic feature extraction process in Deep Learning",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+      "marks": 1,
+      "blooms_level": "Evaluate"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student demonstrates understanding of the main reason for using Deep Learning, specifically highlighting its ability to work with raw data and images, and its support for automatic feature extraction, which aligns with the expected answer."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates understanding of Deep Learning's ability to model complex patterns and automatically extract features from raw data, conveying the same ideas as the teacher's expected answer using different words."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates understanding of the concept of automatic feature extraction in Deep Learning, even if the explanation is brief and uses different words."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Evaluate",
+        "reason": "The student demonstrates understanding of Deep Learning's capabilities, including its ability to work with raw data and images, and its support for automatic feature extraction, which aligns with the expected answer."
+      }
+    ],
+    "total_marks": 4,
+    "max_total": 4,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of the main reason for using Deep Learning, specifically highlighting its ability to work with raw data and images, and its support for automatic feature extraction, which aligns with the expected answer."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of Deep Learning's ability to model complex patterns and automatically extract features from raw data, conveying the same ideas as the teacher's expected answer using different words."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of the concept of automatic feature extraction in Deep Learning, even if the explanation is brief and uses different words."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of Deep Learning's capabilities, including its ability to work with raw data and images, and its support for automatic feature extraction, which aligns with the expected answer."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "The student demonstrated a good understanding of the main reason for using Deep Learning, highlighting its ability to work with raw data and images, and its support for automatic feature extraction. However, there's room for improvement in providing a more detailed explanation. The student's answer aligns with the expected answer, but a more in-depth discussion would be beneficial."
+      },
+      {
+        "step_no": 2,
+        "summary": "The student showed a good grasp of how Deep Learning models complex patterns, conveying the same ideas as the teacher's expected answer using different words. However, the explanation could be more detailed to fully demonstrate the student's understanding. The student's answer is clear and concise, but a more in-depth analysis would be helpful."
+      },
+      {
+        "step_no": 3,
+        "summary": "The student demonstrated a good understanding of the concept of automatic feature extraction in Deep Learning, even if the explanation is brief and uses different words. To improve, the student could provide more details about the process and its significance in Deep Learning. The student's answer shows a good foundation, but more elaboration is needed."
+      },
+      {
+        "step_no": 4,
+        "summary": "The student demonstrated a good understanding of Deep Learning's capabilities, including its ability to work with raw data and images, and its support for automatic feature extraction. However, the evaluation of Deep Learning's performance in real-world applications could be more comprehensive. The student's answer is clear, but a more in-depth analysis of its strengths and limitations would be beneficial."
+      }
+    ],
+    "answer_summary": "This student has demonstrated a strong understanding of the fundamental concepts of Deep Learning, showcasing excellent conceptual coverage of the topic. Their key strengths lie in their ability to clearly articulate the main reasons for using Deep Learning, particularly its capacity to work with raw data and images, and its support for automatic feature extraction. However, a closer examination reveals that the student's explanations could benefit from more detailed elaboration, particularly in describing the automatic feature extraction process. To further enhance their understanding, it would be beneficial for the student to delve deeper into the intricacies of Deep Learning and its applications in real-world scenarios. Nevertheless, their outstanding performance thus far is a testament to their potential, and with continued practice and exploration, they are well on their way to becoming a proficient expert in this field."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying Deep Learning models to real-world problems",
+      "Describing the automatic feature extraction process in Deep Learning"
+    ],
+    "strong_areas": [
+      "Recalling the main reason for using Deep Learning",
+      "Understanding the concept of automatic feature extraction in Deep Learning"
+    ],
+    "recommendations": [
+      "Practice applying Deep Learning models to real-world problems through case studies or projects.",
+      "Watch video tutorials or online lectures that demonstrate the automatic feature extraction process in Deep Learning.",
+      "Engage in peer-to-peer discussions or group activities that require students to describe and explain the automatic feature extraction process in Deep Learning."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 2,
+        "awarded": 2
+      },
+      "Evaluate": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\9ECD3E32.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:20:46.924046"
+}

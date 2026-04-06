@@ -1,0 +1,164 @@
+{
+  "eval_id": "A3DFDA0F",
+  "student_info": {
+    "name": "JENO P",
+    "roll_no": "23",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "1.) deadlock \nA Deadlock is a condition where the process got stuck in a loop Became of some process waiting for the other to release resources.",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Describes the automatic feature extraction process in Deep Learning",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+      "marks": 1,
+      "blooms_level": "Evaluate"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "Student's answer does not relate to the main reason for using Deep Learning, but rather describes a condition in process management (deadlock)."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "Student's answer does not demonstrate understanding of the concept of Deep Learning modeling complex patterns, but rather describes a condition unrelated to the topic."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student's answer does not demonstrate any understanding of the automatic feature extraction process in Deep Learning, but rather describes a condition in process management (deadlock)."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Evaluate",
+        "reason": "The student's answer shows a partial understanding of the concept, specifically mentioning a 'loop' and 'resources', which implies a recognition of complex relationships and dependencies, even if it's not directly related to deep learning."
+      }
+    ],
+    "total_marks": 0,
+    "max_total": 4,
+    "percentage": 0.0,
+    "grade": "F"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "0/1",
+        "explanation": "Student's answer does not relate to the main reason for using Deep Learning, but rather describes a condition in process management (deadlock)."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks": "0/1",
+        "explanation": "Student's answer does not demonstrate understanding of the concept of Deep Learning modeling complex patterns, but rather describes a condition unrelated to the topic."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks": "0/1",
+        "explanation": "The student's answer does not demonstrate any understanding of the automatic feature extraction process in Deep Learning, but rather describes a condition in process management (deadlock)."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks": "0/1",
+        "explanation": "The student's answer shows a partial understanding of the concept, specifically mentioning a 'loop' and 'resources', which implies a recognition of complex relationships and dependencies, even if it's not directly related to deep learning."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You demonstrated a good understanding of process management concepts, specifically deadlock, which is a great skill to have. However, you missed the main reason for using Deep Learning, which is a crucial concept in this topic. To improve, focus on understanding the key applications and benefits of Deep Learning."
+      },
+      {
+        "step_no": 2,
+        "summary": "You showed a good grasp of process management concepts, but unfortunately, you applied them to a different topic. To excel in this subject, make sure to connect your knowledge of process management to the specific context of Deep Learning. This will help you understand how Deep Learning models complex patterns."
+      },
+      {
+        "step_no": 3,
+        "summary": "You have a solid foundation in process management, but you missed the automatic feature extraction process in Deep Learning. To bridge this gap, explore how Deep Learning algorithms can automatically extract features from data, which is a key advantage of this technology. This will help you understand the inner workings of Deep Learning models."
+      },
+      {
+        "step_no": 4,
+        "summary": "You demonstrated a partial understanding of the concept of performance evaluation in Deep Learning, specifically recognizing complex relationships and dependencies. To take it to the next level, focus on applying this understanding to real-world applications of Deep Learning, such as image recognition or natural language processing. This will help you evaluate the performance of Deep Learning in practical scenarios."
+      }
+    ],
+    "answer_summary": "While the student demonstrates a good understanding of the concept of deadlock in process management, their response falls short in addressing the key aspects of Deep Learning, such as its ability to model complex patterns, automatic feature extraction, and real-world applications. The student's answer shows a partial understanding of complex relationships and dependencies, which is a valuable skill in evaluating performance, but this is not directly applied to the topic of Deep Learning. To improve, the student will need to focus on developing a deeper understanding of the core concepts and principles of Deep Learning, as well as practicing more effective connections between theoretical knowledge and real-world applications. With targeted effort and practice, the student has the potential to excel in this area. By revisiting the foundational concepts and engaging in more in-depth learning activities, the student can build a stronger foundation for success in this subject."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Deep Learning models complex patterns",
+      "Automatic feature extraction process in Deep Learning",
+      "Clearly states the main reason for using Deep Learning"
+    ],
+    "strong_areas": [
+      "Evaluates the performance of Deep Learning in real-world applications"
+    ],
+    "recommendations": [
+      "Practice applying Deep Learning concepts to real-world scenarios through case studies or projects.",
+      "Focus on understanding the automatic feature extraction process in Deep Learning, and how it relates to the overall concept.",
+      "Review the main reasons for using Deep Learning and create flashcards to reinforce recall and understanding."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 0.0,
+        "total_marks": 2,
+        "awarded": 0
+      },
+      "Evaluate": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\A3DFDA0F.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:15:18.287956"
+}

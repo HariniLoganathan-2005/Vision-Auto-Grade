@@ -1,0 +1,110 @@
+{
+  "eval_id": "A3871DE3",
+  "student_info": {
+    "name": "Harini L",
+    "roll_no": "13",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "60FDAA",
+  "extraction": {
+    "text": "(i) Deadlock: Deadlock is a process where resource lock.",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define what a deadlock is in the context of an operating system",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain the resource dependency that causes a deadlock",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define what a deadlock is in the context of an operating system",
+        "marks_awarded": 0,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "Student's answer does not mention or imply the concept of a deadlock in an operating system context."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain the resource dependency that causes a deadlock",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "Student's answer implies that a deadlock occurs when a process is waiting for a resource lock, which conveys the idea of resource dependency."
+      }
+    ],
+    "total_marks": 1,
+    "max_total": 2,
+    "percentage": 50.0,
+    "grade": "D"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define what a deadlock is in the context of an operating system",
+        "marks": "0/1",
+        "explanation": "Student's answer does not mention or imply the concept of a deadlock in an operating system context."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain the resource dependency that causes a deadlock",
+        "marks": "1/1",
+        "explanation": "Student's answer implies that a deadlock occurs when a process is waiting for a resource lock, which conveys the idea of resource dependency."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "The student showed a good understanding of the context in which a deadlock occurs, but unfortunately, they failed to define what a deadlock is in an operating system. This indicates a need for review of the fundamental concept of a deadlock. To improve, the student should focus on clearly defining key terms and concepts."
+      },
+      {
+        "step_no": 2,
+        "summary": "The student demonstrated a good grasp of the resource dependency that causes a deadlock, showing they understand the underlying concept. However, they could have elaborated more on the specific conditions that lead to a deadlock. To build on this, the student should focus on providing detailed explanations of key concepts."
+      }
+    ],
+    "answer_summary": "While the student demonstrates some understanding of the concept of deadlock, particularly in recognizing the role of resource dependency, their overall conceptual coverage of the topic falls short. The student's answer lacks a clear definition of deadlock in the context of an operating system, which is a critical aspect of the topic. However, they do show some insight into the resource dependency that causes a deadlock. To further develop their knowledge, the student needs to focus on providing a more comprehensive definition of deadlock and its implications in an operating system. With continued practice and attention to detail, the student has the potential to excel in this area."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Defining a deadlock in the context of an operating system",
+      "Applying knowledge of resource dependency to explain a deadlock"
+    ],
+    "strong_areas": [
+      "Understanding the resource dependency that causes a deadlock"
+    ],
+    "recommendations": [
+      "Practice applying theoretical knowledge to practical scenarios to improve application skills.",
+      "Review and practice defining key concepts in the context of an operating system to improve recall and explanation skills.",
+      "Engage in case studies or real-world examples to develop analysis and application skills."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 0.0,
+        "total_marks": 1,
+        "awarded": 0
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\A3871DE3.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-06T17:48:46.353218"
+}

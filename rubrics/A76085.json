@@ -1,0 +1,9 @@
+{
+  "rubric_id": "A76085",
+  "subject": "Computer Science",
+  "question": "Benefits and challenges of Role Prompting",
+  "answer_key": "Benefits of Role Prompting\nImproves quality and relevance of responses by assigning a clear role (e.g., teacher, expert).\nProduces more structured and context-aware answers.\nChallenges of Role Prompting\nMay introduce bias or limited perspective based on the assigned role.\nRequires careful prompt design; incorrect roles can lead to misleading outputs.",
+  "total_marks": 2,
+  "steps": [],
+  "created_at": "2026-04-01T11:43:17.843599"
+}

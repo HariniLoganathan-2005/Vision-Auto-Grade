@@ -212,7 +212,6 @@ def student_submit():
     except Exception as e:
         return jsonify({"error": f"An unexpected error occurred: {str(e)}"}), 500
 
-
 @app.route("/verify/<eval_id>")
 def verify_page(eval_id):
     """Show verification screen for medium-confidence extractions."""
@@ -323,7 +322,8 @@ def _run_full_pipeline(eval_id, name, roll_no, subject, extraction_result, rubri
         extraction_result["extracted_text"],
         extraction_result.get("diagram_description", "No diagrams found"),
         rubric_criteria,
-        rubric_data["total_marks"]
+        rubric_data["total_marks"],
+        answer_key=rubric_data.get("answer_key", "")
     )
 
     # ===== M6: XAI Generation =====

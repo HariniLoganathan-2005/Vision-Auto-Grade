@@ -1,0 +1,111 @@
+{
+  "eval_id": "C07B00C1",
+  "student_info": {
+    "name": "JENO P",
+    "roll_no": "23",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "60FDAA",
+  "extraction": {
+    "text": "1.) deadlock \nA Deadlock is a condition where the process got stuck in a loop Became of some process waiting for the other to release resources.",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define deadlock in the context of an operating system",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain the cause of deadlock in terms of resource waiting",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define deadlock in the context of an operating system",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student demonstrates understanding of the concept of deadlock, explaining it as a condition where a process gets stuck due to waiting for another process to release resources, which matches the expected concept."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain the cause of deadlock in terms of resource waiting",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student demonstrates understanding of the concept of deadlock, explaining it as a condition where a process is stuck waiting for another process to release resources, showing the same idea as the teacher's expected answer using different words."
+      }
+    ],
+    "total_marks": 2,
+    "max_total": 2,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define deadlock in the context of an operating system",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of the concept of deadlock, explaining it as a condition where a process gets stuck due to waiting for another process to release resources, which matches the expected concept."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain the cause of deadlock in terms of resource waiting",
+        "marks": "1/1",
+        "explanation": "The student demonstrates understanding of the concept of deadlock, explaining it as a condition where a process is stuck waiting for another process to release resources, showing the same idea as the teacher's expected answer using different words."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You demonstrated a good understanding of what deadlock is in an operating system. You correctly identified it as a condition where a process gets stuck due to waiting for another process to release resources. However, it would be great to see more depth in your explanation to show a more comprehensive understanding of the concept."
+      },
+      {
+        "step_no": 2,
+        "summary": "You showed a good grasp of the cause of deadlock in terms of resource waiting. Your explanation that a process is stuck waiting for another process to release resources is accurate. To take it to the next level, consider exploring the specific scenarios or conditions that lead to deadlocks, such as circular waits or resource starvation."
+      }
+    ],
+    "answer_summary": "This student has demonstrated a strong understanding of the concept of deadlock in the context of an operating system, showcasing a clear grasp of the definition and the underlying cause of this condition. Their ability to articulate the idea that a process gets stuck due to waiting for another process to release resources is a key strength, indicating a solid foundation in the subject matter. However, to further refine their knowledge, it would be beneficial for them to explore the nuances of deadlock prevention and recovery strategies, which are not explicitly addressed in their response. Nevertheless, their excellent conceptual coverage and clear explanations make them well-equipped to tackle more complex topics in operating systems. With continued practice and exploration, this student has the potential to excel in their academic pursuits and develop a deeper understanding of the subject."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying the concept of deadlock to real-world scenarios",
+      "Analyzing the causes of deadlock in complex systems"
+    ],
+    "strong_areas": [
+      "Defining deadlock in the context of an operating system",
+      "Explaining the cause of deadlock in terms of resource waiting"
+    ],
+    "recommendations": [
+      "Practice applying the concept of deadlock to real-world scenarios through case studies or group discussions.",
+      "Engage in activities that require analyzing the causes of deadlock in complex systems, such as designing and implementing a deadlock avoidance algorithm.",
+      "Review and practice explaining the concept of deadlock in different contexts and to different audiences to improve communication skills."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\C07B00C1.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:16:22.598279"
+}

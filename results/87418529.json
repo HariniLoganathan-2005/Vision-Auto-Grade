@@ -1,0 +1,167 @@
+{
+  "eval_id": "87418529",
+  "student_info": {
+    "name": "Harini L",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "76B9AD",
+  "extraction": {
+    "text": "1) Why Deep Learning :\n\n& Deep Learning Works with Raw Data & Images & Comp lex data effectively\n& DL support Automatic Feature extraction",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Clearly states the main reason for using Deep Learning",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 3,
+      "criterion": "Describes the automatic feature extraction process in Deep Learning",
+      "marks": 1,
+      "blooms_level": "Understand"
+    },
+    {
+      "step_no": 4,
+      "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+      "marks": 1,
+      "blooms_level": "Evaluate"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student shows understanding of the concept by stating that Deep Learning works with raw data and images, effectively handling complex data and supporting automatic feature extraction, which aligns with the expected answer's points 1 and 2."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student shows understanding of the concept of Deep Learning, specifically its ability to work with raw data and images, and its support for automatic feature extraction, which meets the requirement for LOW depth tier."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student shows understanding of the concept of automatic feature extraction in Deep Learning, although the explanation is brief and lacks specific details, it meets the LOW tier requirements."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Evaluate",
+        "reason": "The student demonstrates a basic understanding of Deep Learning's capabilities, specifically its ability to work with raw data and images, and its support for automatic feature extraction, which meets the LOW depth requirement for this criterion."
+      }
+    ],
+    "total_marks": 4,
+    "max_total": 4,
+    "percentage": 100.0,
+    "grade": "A+",
+    "length_penalty_applied": false,
+    "coverage_ratio": 1.0,
+    "depth_tier": "low"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Clearly states the main reason for using Deep Learning",
+        "marks": "1/1",
+        "explanation": "The student shows understanding of the concept by stating that Deep Learning works with raw data and images, effectively handling complex data and supporting automatic feature extraction, which aligns with the expected answer's points 1 and 2."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Provides a detailed explanation of how Deep Learning models complex patterns",
+        "marks": "1/1",
+        "explanation": "The student shows understanding of the concept of Deep Learning, specifically its ability to work with raw data and images, and its support for automatic feature extraction, which meets the requirement for LOW depth tier."
+      },
+      {
+        "step_no": 3,
+        "criterion": "Describes the automatic feature extraction process in Deep Learning",
+        "marks": "1/1",
+        "explanation": "The student shows understanding of the concept of automatic feature extraction in Deep Learning, although the explanation is brief and lacks specific details, it meets the LOW tier requirements."
+      },
+      {
+        "step_no": 4,
+        "criterion": "Evaluates the performance of Deep Learning in real-world applications",
+        "marks": "1/1",
+        "explanation": "The student demonstrates a basic understanding of Deep Learning's capabilities, specifically its ability to work with raw data and images, and its support for automatic feature extraction, which meets the LOW depth requirement for this criterion."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "You correctly identified that Deep Learning works with raw data and images, which is a great start. However, you missed explaining how Deep Learning handles complex data and supports automatic feature extraction. This is a fundamental concept in Deep Learning, and understanding it will help you build a strong foundation."
+      },
+      {
+        "step_no": 2,
+        "summary": "You demonstrated a good understanding of how Deep Learning models complex patterns, specifically its ability to work with raw data and images. However, you could have provided more details to support your explanation. This is a great opportunity to explore the concept further and develop a deeper understanding."
+      },
+      {
+        "step_no": 3,
+        "summary": "You showed that you understand the concept of automatic feature extraction in Deep Learning, but your explanation was brief and lacked specific details. To improve, try to provide more concrete examples or descriptions to support your explanation. This will help you develop a more comprehensive understanding of the concept."
+      },
+      {
+        "step_no": 4,
+        "summary": "You demonstrated a basic understanding of Deep Learning's capabilities, specifically its ability to work with raw data and images. However, you could have evaluated its performance in real-world applications more critically. This is a great opportunity to explore the practical applications of Deep Learning and develop a more nuanced understanding of its strengths and limitations."
+      }
+    ],
+    "answer_summary": "This student has demonstrated a strong conceptual understanding of Deep Learning, effectively covering its key benefits and capabilities, including its ability to work with raw data and images, and its support for automatic feature extraction. A notable strength is their ability to clearly articulate the main reasons for using Deep Learning, showcasing a solid grasp of the topic. However, a closer examination reveals some areas for improvement, such as providing more detailed explanations and specific examples to further solidify their understanding. To take their knowledge to the next level, I encourage the student to delve deeper into the intricacies of Deep Learning, exploring its applications in real-world scenarios and engaging with more advanced concepts to further develop their critical thinking and analytical skills."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying Deep Learning concepts to real-world scenarios",
+      "Providing detailed explanations of complex patterns in Deep Learning"
+    ],
+    "strong_areas": [
+      "Recalling the main reasons for using Deep Learning",
+      "Understanding the concept of automatic feature extraction in Deep Learning"
+    ],
+    "recommendations": [
+      "Practice applying Deep Learning concepts to real-world case studies to improve understanding and application skills.",
+      "Engage in discussions or debates with peers to develop the ability to provide detailed explanations of complex patterns in Deep Learning.",
+      "Review and analyze existing research papers or articles on Deep Learning to enhance critical thinking and application skills."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 2,
+        "awarded": 2
+      },
+      "Evaluate": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "E:\\VisionGrade\\reports\\87418529.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-03T16:56:07.057209"
+}

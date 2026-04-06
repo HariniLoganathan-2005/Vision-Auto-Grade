@@ -1,0 +1,111 @@
+{
+  "eval_id": "2EE930F8",
+  "student_info": {
+    "name": "Harini",
+    "roll_no": "18",
+    "subject": "Computer Science"
+  },
+  "rubric_id": "6828CE",
+  "extraction": {
+    "text": "Addressing mode :- \n\nAddressing modes detine how the cpu accesses operands(data) required by an Instruction. ARM supports several addressing modes to handle data efficiently in registers and memory",
+    "diagram": "No diagrams found",
+    "confidence": 90
+  },
+  "rubric_criteria": [
+    {
+      "step_no": 1,
+      "criterion": "Define what addressing modes are in assembly language",
+      "marks": 1,
+      "blooms_level": "Remember"
+    },
+    {
+      "step_no": 2,
+      "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+      "marks": 1,
+      "blooms_level": "Understand"
+    }
+  ],
+  "evaluation": {
+    "sub_criteria_results": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Remember",
+        "reason": "The student shows a reasonable understanding of addressing modes in assembly language, explaining that they determine how the CPU accesses operands and mentioning that ARM supports several addressing modes."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+        "marks_awarded": 1,
+        "max_marks": 1,
+        "blooms_level": "Understand",
+        "reason": "The student shows a reasonable understanding of addressing modes and their purpose in accessing operands, even if the explanation is brief and informal."
+      }
+    ],
+    "total_marks": 2,
+    "max_total": 2,
+    "percentage": 100.0,
+    "grade": "A+"
+  },
+  "xai": {
+    "criterion_explanations": [
+      {
+        "step_no": 1,
+        "criterion": "Define what addressing modes are in assembly language",
+        "marks": "1/1",
+        "explanation": "The student shows a reasonable understanding of addressing modes in assembly language, explaining that they determine how the CPU accesses operands and mentioning that ARM supports several addressing modes."
+      },
+      {
+        "step_no": 2,
+        "criterion": "Explain how addressing modes help an instruction find its operand (data)",
+        "marks": "1/1",
+        "explanation": "The student shows a reasonable understanding of addressing modes and their purpose in accessing operands, even if the explanation is brief and informal."
+      }
+    ],
+    "step_summaries": [
+      {
+        "step_no": 1,
+        "summary": "The student demonstrated a good understanding of addressing modes in assembly language, correctly identifying that they determine how the CPU accesses operands. However, the explanation was brief and lacked specific examples of ARM addressing modes. To improve, the student could provide more detailed descriptions and examples of addressing modes."
+      },
+      {
+        "step_no": 2,
+        "summary": "The student showed a reasonable understanding of the purpose of addressing modes in accessing operands, but the explanation was brief and informal. To build on this, the student could explain how different addressing modes are used in various scenarios and provide examples of how they help an instruction find its operand. This would demonstrate a deeper understanding of the concept."
+      }
+    ],
+    "answer_summary": "Your response demonstrates a solid understanding of addressing modes in assembly language, showcasing a clear grasp of the concept's fundamental purpose and its relevance to the ARM architecture. Your ability to concisely articulate the role of addressing modes in accessing operands is a notable strength, indicating a good comprehension of the topic. However, a more detailed explanation of how addressing modes facilitate the instruction's operand access would further solidify your understanding. To take your knowledge to the next level, consider exploring the specific addressing modes supported by ARM and their applications in real-world scenarios. By doing so, you will be well on your way to becoming an expert in this area."
+  },
+  "cognitive": {
+    "highest_blooms_achieved": "Understand",
+    "gap_type": "Application Gap",
+    "weak_areas": [
+      "Applying addressing modes to real-world scenarios",
+      "Writing assembly code that utilizes addressing modes"
+    ],
+    "strong_areas": [
+      "Defining addressing modes in assembly language",
+      "Explaining the purpose of addressing modes"
+    ],
+    "recommendations": [
+      "Practice writing assembly code that utilizes addressing modes to solidify understanding and application skills.",
+      "Review real-world scenarios where addressing modes are used to improve comprehension and application.",
+      "Engage in peer-to-peer coding exercises where students can apply addressing modes to solve problems."
+    ],
+    "blooms_performance": {
+      "Remember": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      },
+      "Understand": {
+        "percentage": 100.0,
+        "total_marks": 1,
+        "awarded": 1
+      }
+    }
+  },
+  "pdf_path": "e:\\VisionGrade\\reports\\2EE930F8.pdf",
+  "status": "completed",
+  "completed_at": "2026-04-02T16:57:28.022207"
+}
