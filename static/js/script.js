@@ -1,6 +1,7 @@
 /**
  * VisionGrade — Frontend JavaScript
- * Handles form submissions, image preview, loading states, and results rendering.
+ * Handles form submissions, image/PDF preview, loading states, and results rendering.
+ * Supports multi-question teacher rubrics and PDF/image student uploads.
  */
 
 // =================== HELPERS ===================
@@ -40,24 +41,43 @@ function updateProgress(percent) {
     if (fill) fill.style.width = percent + '%';
 }
 
-// =================== IMAGE PREVIEW ===================
+// =================== FILE PREVIEW (Image + PDF) ===================
 
-function setupImagePreview() {
-    const fileInput = document.getElementById('imageInput');
-    const preview = document.getElementById('imagePreview');
+function setupFilePreview() {
+    const fileInput = document.getElementById('fileInput');
+    const imgPreview = document.getElementById('imagePreview');
+    const pdfPreview = document.getElementById('pdfPreview');
     const uploadArea = document.getElementById('uploadArea');
 
-    if (!fileInput || !preview) return;
+    if (!fileInput) return;
 
     fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                preview.src = ev.target.result;
-                preview.classList.add('visible');
-            };
-            reader.readAsDataURL(file);
+        if (!file) return;
+
+        // Hide both previews first
+        if (imgPreview) imgPreview.classList.remove('visible');
+        if (pdfPreview) pdfPreview.style.display = 'none';
+
+        if (file.type === 'application/pdf') {
+            // PDF preview
+            if (pdfPreview) {
+                pdfPreview.style.display = 'flex';
+                const nameEl = document.getElementById('pdfFileName');
+                const infoEl = document.getElementById('pdfPageInfo');
+                if (nameEl) nameEl.textContent = file.name;
+                if (infoEl) infoEl.textContent = `${(file.size / 1024 / 1024).toFixed(1)} MB`;
+            }
+        } else {
+            // Image preview
+            if (imgPreview) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    imgPreview.src = ev.target.result;
+                    imgPreview.classList.add('visible');
+                };
+                reader.readAsDataURL(file);
+            }
         }
     });
 
@@ -81,71 +101,192 @@ function setupImagePreview() {
     }
 }
 
-// =================== TEACHER PORTAL ===================
+// =================== TEACHER PORTAL — MULTI-QUESTION ===================
 
-let stepCount = 0;
+let questionCount = 0;
 
-function addStep() {
-    stepCount++;
-    const container = document.getElementById('stepsContainer');
+function addQuestion() {
+    questionCount++;
+    const container = document.getElementById('questionsContainer');
+    if (!container) return;
+
+    const qBlock = document.createElement('div');
+    qBlock.className = 'question-block';
+    qBlock.id = `question-block-${questionCount}`;
+    qBlock.dataset.qid = questionCount;
+    qBlock.innerHTML = `
+        <div class="question-block-header">
+            <span class="question-block-title">Question <span class="q-index">${questionCount}</span></span>
+            <button type="button" class="btn-remove" onclick="removeQuestion('question-block-${questionCount}')" title="Remove question">×</button>
+        </div>
+        <div class="grid-2" style="gap: 0.8rem;">
+            <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label>🔢 Question Number</label>
+                <input type="text" class="q-number" placeholder="e.g., 1a, 1b, 2a, Q1" required />
+                <p class="hint">Label used to match student answers</p>
+            </div>
+            <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label>🏆 Marks</label>
+                <input type="number" class="q-marks" min="1" max="100" placeholder="e.g., 5" required onchange="updateTotalMarks()" oninput="updateTotalMarks()" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.5rem;">
+            <label>❓ Question Text</label>
+            <textarea class="q-text" rows="2" placeholder="Enter the exam question here..." required></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.5rem;">
+            <label>✅ Answer Key / Model Answer</label>
+            <textarea class="q-answer" rows="3" placeholder="Enter the complete model answer..." required></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <div class="flex-between">
+                <label style="font-size: 0.85rem;">📋 Marking Steps (Optional)</label>
+                <button type="button" class="btn btn-secondary" onclick="addStepToQuestion(${questionCount})" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">+ Step</button>
+            </div>
+            <div class="steps-container" id="steps-q${questionCount}"></div>
+        </div>
+    `;
+    container.appendChild(qBlock);
+    updateTotalMarks();
+    updateSubmitBtnState();
+
+    // Animate in
+    qBlock.style.animation = 'fadeIn 0.3s ease-out';
+}
+
+function removeQuestion(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.animation = 'fadeIn 0.2s ease-out reverse';
+    setTimeout(() => {
+        el.remove();
+        renumberQuestions();
+        updateTotalMarks();
+        updateSubmitBtnState();
+    }, 200);
+}
+
+function renumberQuestions() {
+    const blocks = document.querySelectorAll('#questionsContainer .question-block');
+    blocks.forEach((block, i) => {
+        const idx = block.querySelector('.q-index');
+        if (idx) idx.textContent = i + 1;
+    });
+}
+
+function updateTotalMarks() {
+    let total = 0;
+    document.querySelectorAll('#questionsContainer .q-marks').forEach(input => {
+        total += parseInt(input.value) || 0;
+    });
+    const badge = document.getElementById('totalMarksBadge');
+    if (badge) badge.textContent = total;
+}
+
+function updateSubmitBtnState() {
+    const btn = document.getElementById('submitRubricBtn');
+    const count = document.querySelectorAll('#questionsContainer .question-block').length;
+    if (btn) btn.disabled = count === 0;
+}
+
+// Steps within a question
+let stepCounters = {};
+function addStepToQuestion(qid) {
+    if (!stepCounters[qid]) stepCounters[qid] = 0;
+    stepCounters[qid]++;
+    const container = document.getElementById(`steps-q${qid}`);
     if (!container) return;
 
     const row = document.createElement('div');
     row.className = 'step-row';
-    row.id = `step-${stepCount}`;
+    row.id = `step-q${qid}-${stepCounters[qid]}`;
     row.innerHTML = `
-        <span class="step-number">${stepCount}</span>
-        <input type="text" placeholder="Step description" class="step-desc" required />
-        <input type="number" placeholder="Marks" class="step-marks" min="1" max="50" required />
-        <button type="button" class="btn-remove" onclick="removeStep('step-${stepCount}')">×</button>
+        <span class="step-number">${container.children.length + 1}</span>
+        <input type="text" placeholder="Step description" class="step-desc" />
+        <input type="number" placeholder="Marks" class="step-marks" min="1" max="50" />
+        <button type="button" class="btn-remove" onclick="removeStepFromQuestion('step-q${qid}-${stepCounters[qid]}', ${qid})">×</button>
     `;
     container.appendChild(row);
 }
 
-function removeStep(id) {
-    const el = document.getElementById(id);
+function removeStepFromQuestion(stepId, qid) {
+    const el = document.getElementById(stepId);
     if (el) {
         el.style.animation = 'fadeIn 0.2s ease-out reverse';
         setTimeout(() => {
             el.remove();
-            renumberSteps();
+            // Renumber steps in this question
+            const container = document.getElementById(`steps-q${qid}`);
+            if (container) {
+                container.querySelectorAll('.step-row').forEach((row, i) => {
+                    const num = row.querySelector('.step-number');
+                    if (num) num.textContent = i + 1;
+                });
+            }
         }, 200);
     }
-}
-
-function renumberSteps() {
-    const rows = document.querySelectorAll('#stepsContainer .step-row');
-    rows.forEach((row, i) => {
-        const num = row.querySelector('.step-number');
-        if (num) num.textContent = i + 1;
-    });
 }
 
 function submitTeacherForm(e) {
     e.preventDefault();
     clearAlert('alertBox');
 
-    const question = document.getElementById('question').value.trim();
-    const answerKey = document.getElementById('answerKey').value.trim();
-    const totalMarks = parseInt(document.getElementById('totalMarks').value);
     const subject = document.getElementById('subject').value;
-
-    if (!question || !answerKey || !totalMarks) {
-        showAlert('alertBox', 'error', 'Please fill in all required fields.');
+    if (!subject) {
+        showAlert('alertBox', 'error', 'Please select a subject.');
         return;
     }
 
-    // Collect steps
-    const steps = [];
-    document.querySelectorAll('#stepsContainer .step-row').forEach(row => {
-        const desc = row.querySelector('.step-desc').value.trim();
-        const marks = parseInt(row.querySelector('.step-marks').value) || 0;
-        if (desc && marks > 0) {
-            steps.push({ description: desc, marks: marks });
+    // Collect all questions
+    const questions = [];
+    let valid = true;
+    document.querySelectorAll('#questionsContainer .question-block').forEach(block => {
+        const qNo = block.querySelector('.q-number').value.trim();
+        const qText = block.querySelector('.q-text').value.trim();
+        const qAnswer = block.querySelector('.q-answer').value.trim();
+        const qMarks = parseInt(block.querySelector('.q-marks').value) || 0;
+
+        if (!qNo || !qText || !qAnswer || qMarks <= 0) {
+            valid = false;
+            return;
         }
+
+        // Collect steps for this question
+        const steps = [];
+        const qid = block.dataset.qid;
+        const stepsContainer = document.getElementById(`steps-q${qid}`);
+        if (stepsContainer) {
+            stepsContainer.querySelectorAll('.step-row').forEach(row => {
+                const desc = row.querySelector('.step-desc').value.trim();
+                const marks = parseInt(row.querySelector('.step-marks').value) || 0;
+                if (desc && marks > 0) {
+                    steps.push({ description: desc, marks: marks });
+                }
+            });
+        }
+
+        questions.push({
+            question_no: qNo,
+            question: qText,
+            answer_key: qAnswer,
+            marks: qMarks,
+            steps: steps
+        });
     });
 
-    const data = { question, answer_key: answerKey, total_marks: totalMarks, subject, steps };
+    if (!valid || questions.length === 0) {
+        showAlert('alertBox', 'error', 'Please fill in all required fields for every question.');
+        return;
+    }
+
+    // Check for duplicate question numbers
+    const qNos = questions.map(q => q.question_no.toLowerCase());
+    if (new Set(qNos).size !== qNos.length) {
+        showAlert('alertBox', 'error', 'Duplicate question numbers found. Each question must have a unique number.');
+        return;
+    }
+
+    const data = { subject, questions };
 
     setLoading(true, 'Saving rubric...');
 
@@ -160,19 +301,29 @@ function submitTeacherForm(e) {
         if (result.error) {
             showAlert('alertBox', 'error', result.error);
         } else {
-            // Show rubric ID
+            // Show rubric ID with summary
             document.getElementById('teacherForm').style.display = 'none';
+            let qSummary = result.questions_summary || [];
+            let summaryHtml = '';
+            if (qSummary.length > 0) {
+                summaryHtml = `<div style="margin-top: 1rem; text-align: left;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">Questions saved:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${qSummary.map(q => `<span class="tag tag-blue">${q.question_no} — ${q.marks} marks</span>`).join('')}
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Total: <strong>${result.total_marks} marks</strong></p>
+                </div>`;
+            }
             document.getElementById('rubricResult').innerHTML = `
                 <div class="rubric-id-display">
                     <div class="id-label">📋 Rubric ID</div>
                     <div class="id-value">${result.rubric_id}</div>
                     <p class="text-muted mt-1">Share this ID with your students</p>
-                    <button class="btn btn-secondary mt-2" onclick="copyToClipboard('${result.rubric_id}')">
-                        📋 Copy ID
-                    </button>
-                    <button class="btn btn-primary mt-2" onclick="location.reload()">
-                        + Create Another
-                    </button>
+                    ${summaryHtml}
+                    <div style="margin-top: 1.2rem; display: flex; gap: 0.8rem; justify-content: center;">
+                        <button class="btn btn-secondary" onclick="copyToClipboard('${result.rubric_id}')">📋 Copy ID</button>
+                        <button class="btn btn-primary" onclick="location.reload()">+ Create Another</button>
+                    </div>
                 </div>`;
         }
     })
@@ -192,10 +343,11 @@ function copyToClipboard(text) {
 
 const loadingSteps = [
     { text: 'Checking image quality...', step: 'Module 1: Quality Verification', pct: 10 },
-    { text: 'Reading your handwriting...', step: 'Module 2: VLM Extraction (Gemini)', pct: 30 },
-    { text: 'Routing by confidence...', step: 'Module 3: Confidence Router', pct: 40 },
-    { text: 'Decomposing rubric...', step: 'Module 4: Rubric Decomposition', pct: 50 },
-    { text: 'Evaluating your answer...', step: 'Module 5: Semantic Evaluation', pct: 65 },
+    { text: 'Reading your handwriting...', step: 'Module 2: VLM Extraction', pct: 25 },
+    { text: 'Routing by confidence...', step: 'Module 3: Confidence Router', pct: 35 },
+    { text: 'Matching answers to questions...', step: 'Question Matching', pct: 45 },
+    { text: 'Decomposing rubric...', step: 'Module 4: Rubric Decomposition', pct: 55 },
+    { text: 'Evaluating your answers...', step: 'Module 5: Semantic Evaluation', pct: 65 },
     { text: 'Generating explanations...', step: 'Module 6: XAI Generation', pct: 75 },
     { text: 'Analysing cognitive gaps...', step: 'Module 7: Cognitive Analysis', pct: 85 },
     { text: 'Preparing your report...', step: 'Module 8: PDF Generation', pct: 95 },
@@ -208,8 +360,9 @@ function submitStudentForm(e) {
     const form = document.getElementById('studentForm');
     const formData = new FormData(form);
 
-    if (!formData.get('image') || !formData.get('image').name) {
-        showAlert('alertBox', 'error', 'Please upload your answer sheet image.');
+    const file = formData.get('answersheet');
+    if (!file || !file.name) {
+        showAlert('alertBox', 'error', 'Please upload your answer sheet (image or PDF).');
         return;
     }
 
@@ -224,7 +377,7 @@ function submitStudentForm(e) {
             updateProgress(loadingSteps[stepIdx].pct);
             stepIdx++;
         }
-    }, 3000);
+    }, 4000);
 
     fetch('/student/submit', {
         method: 'POST',
@@ -304,9 +457,9 @@ function initScoreChart(results) {
     const ctx = document.getElementById('scoreChart');
     if (!ctx || !results) return;
 
-    const labels = results.map(r => `Step ${r.step_no}`);
-    const awarded = results.map(r => r.marks_awarded);
-    const missed = results.map(r => r.max_marks - r.marks_awarded);
+    const labels = results.map(r => `Q${r.question_no || r.step_no}`);
+    const awarded = results.map(r => r.marks_awarded || r.total_awarded || 0);
+    const missed = results.map(r => (r.max_marks || r.total_max || 0) - (r.marks_awarded || r.total_awarded || 0));
 
     new Chart(ctx, {
         type: 'bar',
@@ -364,7 +517,7 @@ function toggleAccordion(el) {
 // =================== INIT ===================
 
 document.addEventListener('DOMContentLoaded', () => {
-    setupImagePreview();
+    setupFilePreview();
 
     // Teacher form
     const teacherForm = document.getElementById('teacherForm');

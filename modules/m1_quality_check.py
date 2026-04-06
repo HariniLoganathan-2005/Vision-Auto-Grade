@@ -2,6 +2,7 @@
 M1 — Image Quality Check
 Verifies uploaded image is clear enough for VLM extraction.
 Uses OpenCV for blur, brightness, and contrast detection.
+Supports multi-page quality checking.
 """
 
 import cv2
@@ -10,7 +11,7 @@ import numpy as np
 
 def check_quality(image_path):
     """
-    Run 3 quality checks on the uploaded image.
+    Run 3 quality checks on a single uploaded image.
 
     Returns:
         dict: {"status": "pass"} or {"status": "fail", "reason": "...", "details": {...}}
@@ -93,5 +94,34 @@ def check_quality(image_path):
             "blur_score": round(blur_score, 2),
             "brightness": round(float(mean_brightness), 2),
             "contrast": round(float(contrast), 2)
+        }
+    }
+
+
+def check_quality_multi(image_paths):
+    """
+    Run quality checks on multiple page images.
+    Fails if ANY page fails quality check.
+
+    Args:
+        image_paths: List of image file paths
+
+    Returns:
+        dict: {"status": "pass"} or {"status": "fail", "details": {"message": "...", "page": int}}
+    """
+    for i, path in enumerate(image_paths):
+        result = check_quality(path)
+        if result["status"] == "fail":
+            page_num = i + 1
+            original_message = result["details"].get("message", "Quality check failed.")
+            result["details"]["message"] = f"Page {page_num}: {original_message}"
+            result["details"]["page"] = page_num
+            return result
+
+    return {
+        "status": "pass",
+        "details": {
+            "pages_checked": len(image_paths),
+            "message": f"All {len(image_paths)} page(s) passed quality checks."
         }
     }

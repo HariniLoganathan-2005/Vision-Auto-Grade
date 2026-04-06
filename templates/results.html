@@ -48,10 +48,25 @@
             {% set grade_class = 'grade-Aplus' if grade == 'A+' else 'grade-' + grade %}
             <div class="grade-badge {{ grade_class }}">Grade {{ grade }}</div>
             <p class="text-muted mt-1">{{ data.evaluation.percentage }}% • {{ data.student_info.name }} • {{ data.student_info.roll_no }}</p>
+
+            <!-- Per-question score tags (if multi-question) -->
+            {% if data.evaluation.question_results and data.evaluation.question_results|length > 1 %}
+            <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
+                {% for qr in data.evaluation.question_results %}
+                {% if qr.marks_awarded == qr.max_marks %}
+                <span class="tag tag-green">Q{{ qr.question_no }}: {{ qr.marks_awarded }}/{{ qr.max_marks }}</span>
+                {% elif qr.marks_awarded > 0 %}
+                <span class="tag" style="background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(245,158,11,0.2);">Q{{ qr.question_no }}: {{ qr.marks_awarded }}/{{ qr.max_marks }}</span>
+                {% else %}
+                <span class="tag tag-red">Q{{ qr.question_no }}: {{ qr.marks_awarded }}/{{ qr.max_marks }}</span>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
 
         <div class="grid-2">
-            <!-- Section 2: Score Breakdown Table -->
+            <!-- Section 2: Score Breakdown -->
             <div class="card section">
                 <div class="card-header">
                     <div class="icon">📊</div>
@@ -59,36 +74,85 @@
                         <h2>Score Breakdown</h2>
                     </div>
                 </div>
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Criterion</th>
-                            <th>Level</th>
-                            <th>Score</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for result in data.evaluation.sub_criteria_results %}
-                        <tr>
-                            <td>{{ result.step_no }}</td>
-                            <td>{{ result.criterion[:60] }}{% if result.criterion|length > 60 %}...{% endif %}</td>
-                            <td><span class="tag tag-blue">{{ result.blooms_level[:3] }}</span></td>
-                            <td>{{ result.marks_awarded }}/{{ result.max_marks }}</td>
-                            <td>
-                                {% if result.marks_awarded == result.max_marks %}
-                                <span class="status-full">✓ Full</span>
-                                {% elif result.marks_awarded > 0 %}
-                                <span class="status-partial">◐ Partial</span>
-                                {% else %}
-                                <span class="status-missed">✕ Missed</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+
+                {% if data.evaluation.question_results and data.evaluation.question_results|length > 1 %}
+                    <!-- Multi-question: grouped by question -->
+                    {% for qr in data.evaluation.question_results %}
+                    <div class="question-group">
+                        <div class="question-group-header">
+                            <div class="q-label">
+                                <span class="tag tag-blue">Q{{ qr.question_no }}</span>
+                                <span style="font-size: 0.9rem; color: var(--text-secondary);">{{ qr.question_text[:50] }}{% if qr.question_text|length > 50 %}...{% endif %}</span>
+                            </div>
+                            <span class="q-score {% if qr.marks_awarded == qr.max_marks %}full{% elif qr.marks_awarded > 0 %}partial{% else %}missed{% endif %}">
+                                {{ qr.marks_awarded }}/{{ qr.max_marks }}
+                            </span>
+                        </div>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Criterion</th>
+                                    <th>Level</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in qr.sub_criteria %}
+                                <tr>
+                                    <td>{{ result.step_no }}</td>
+                                    <td>{{ result.criterion[:55] }}{% if result.criterion|length > 55 %}...{% endif %}</td>
+                                    <td><span class="tag tag-blue">{{ result.blooms_level[:3] }}</span></td>
+                                    <td>{{ result.marks_awarded }}/{{ result.max_marks }}</td>
+                                    <td>
+                                        {% if result.marks_awarded == result.max_marks %}
+                                        <span class="status-full">✓ Full</span>
+                                        {% elif result.marks_awarded > 0 %}
+                                        <span class="status-partial">◐ Partial</span>
+                                        {% else %}
+                                        <span class="status-missed">✕ Missed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Single question: flat table -->
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Criterion</th>
+                                <th>Level</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in data.evaluation.sub_criteria_results %}
+                            <tr>
+                                <td>{{ result.step_no }}</td>
+                                <td>{{ result.criterion[:60] }}{% if result.criterion|length > 60 %}...{% endif %}</td>
+                                <td><span class="tag tag-blue">{{ result.blooms_level[:3] }}</span></td>
+                                <td>{{ result.marks_awarded }}/{{ result.max_marks }}</td>
+                                <td>
+                                    {% if result.marks_awarded == result.max_marks %}
+                                    <span class="status-full">✓ Full</span>
+                                    {% elif result.marks_awarded > 0 %}
+                                    <span class="status-partial">◐ Partial</span>
+                                    {% else %}
+                                    <span class="status-missed">✕ Missed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
             </div>
 
             <!-- Section 3: Score Chart -->
@@ -115,29 +179,52 @@
                 </div>
             </div>
 
+            <!-- Per-question summaries (if multi-question) -->
+            {% if data.xai.question_summaries and data.xai.question_summaries|length > 0 %}
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1rem; margin-bottom: 0.8rem; color: var(--text-primary);">📋 Per-Question Summary</h3>
+                {% for qs in data.xai.question_summaries %}
+                <div style="padding: 0.8rem 1rem; background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent-primary); border-radius: var(--radius-sm); margin-bottom: 0.6rem;">
+                    <strong style="color: var(--accent-primary);">Q{{ qs.question_no }}:</strong>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ qs.summary }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
             {% for summary in data.xai.step_summaries %}
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
                     <div class="flex" style="gap: 10px; align-items: center;">
-                        <span class="tag tag-blue">Step {{ summary.step_no }}</span>
-                        {% if data.evaluation.sub_criteria_results[loop.index0].marks_awarded == data.evaluation.sub_criteria_results[loop.index0].max_marks %}
-                        <span class="tag tag-green">Full Marks</span>
-                        {% elif data.evaluation.sub_criteria_results[loop.index0].marks_awarded > 0 %}
-                        <span class="tag" style="background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(245,158,11,0.2);">Partial</span>
-                        {% else %}
-                        <span class="tag tag-red">Missed</span>
+                        {% if summary.question_no %}
+                        <span class="tag" style="background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.2);">Q{{ summary.question_no }}</span>
                         {% endif %}
-                        <span style="font-size: 0.9rem;">{{ data.evaluation.sub_criteria_results[loop.index0].criterion[:50] }}{% if data.evaluation.sub_criteria_results[loop.index0].criterion|length > 50 %}...{% endif %}</span>
+                        <span class="tag tag-blue">Step {{ summary.step_no }}</span>
+                        {% set step_idx = loop.index0 %}
+                        {% if step_idx < data.evaluation.sub_criteria_results|length %}
+                            {% set sc = data.evaluation.sub_criteria_results[step_idx] %}
+                            {% if sc.marks_awarded == sc.max_marks %}
+                            <span class="tag tag-green">Full Marks</span>
+                            {% elif sc.marks_awarded > 0 %}
+                            <span class="tag" style="background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(245,158,11,0.2);">Partial</span>
+                            {% else %}
+                            <span class="tag tag-red">Missed</span>
+                            {% endif %}
+                            <span style="font-size: 0.9rem;">{{ sc.criterion[:50] }}{% if sc.criterion|length > 50 %}...{% endif %}</span>
+                        {% endif %}
                     </div>
                     <span class="arrow">▼</span>
                 </div>
                 <div class="accordion-body">
+                    {% if step_idx < data.evaluation.sub_criteria_results|length %}
+                    {% set sc = data.evaluation.sub_criteria_results[step_idx] %}
                     <p style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">
-                        <strong>Score:</strong> {{ data.evaluation.sub_criteria_results[loop.index0].marks_awarded }}/{{ data.evaluation.sub_criteria_results[loop.index0].max_marks }}
+                        <strong>Score:</strong> {{ sc.marks_awarded }}/{{ sc.max_marks }}
                     </p>
                     <p style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">
-                        <strong>Reasoning:</strong> {{ data.evaluation.sub_criteria_results[loop.index0].reason }}
+                        <strong>Reasoning:</strong> {{ sc.reason }}
                     </p>
+                    {% endif %}
                     <p style="color: var(--text-primary); font-size: 0.9rem; line-height: 1.7;">
                         {{ summary.summary }}
                     </p>
@@ -237,9 +324,7 @@
                     <p>Confidence: {{ data.extraction.confidence }}%</p>
                 </div>
             </div>
-            <div style="background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: var(--radius-sm); line-height: 1.8; font-size: 0.95rem; color: var(--text-secondary);">
-                {{ data.extraction.text }}
-            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: var(--radius-sm); line-height: 1.8; font-size: 0.95rem; color: var(--text-secondary); white-space: pre-wrap;">{{ data.extraction.text }}</div>
             {% if data.extraction.diagram %}
             <div class="mt-2">
                 <strong style="font-size: 0.9rem;">Diagram Description:</strong>
@@ -272,8 +357,18 @@
             // Animate score circle
             initScoreCircle({{ data.evaluation.percentage }});
 
-            // Initialize chart
+            // Initialize chart — use question results if available, otherwise sub-criteria
+            {% if data.evaluation.question_results and data.evaluation.question_results|length > 1 %}
+            const chartData = {{ data.evaluation.question_results | tojson }};
+            // Map to format expected by initScoreChart
+            const results = chartData.map(qr => ({
+                question_no: qr.question_no,
+                marks_awarded: qr.marks_awarded,
+                max_marks: qr.max_marks
+            }));
+            {% else %}
             const results = {{ data.evaluation.sub_criteria_results | tojson }};
+            {% endif %}
             initScoreChart(results);
         });
     </script>

@@ -32,12 +32,12 @@
     <div class="main-container">
         <div class="page-header">
             <h1>👨‍🏫 Teacher Portal</h1>
-            <p>Define your question, answer key, and marking scheme. VisionGrade will evaluate student submissions using your rubric.</p>
+            <p>Define your questions, answer keys, and marking scheme. VisionGrade will evaluate student submissions using your rubric.</p>
         </div>
 
         <div id="alertBox"></div>
 
-        <div class="card" id="teacherForm" style="max-width: 750px; margin: 0 auto;">
+        <div class="card" id="teacherForm" style="max-width: 850px; margin: 0 auto;">
             <form onsubmit="submitTeacherForm(event)">
                 <!-- Subject -->
                 <div class="form-group">
@@ -56,46 +56,34 @@
                     </select>
                 </div>
 
-                <!-- Question -->
-                <div class="form-group">
-                    <label for="question">❓ Question</label>
-                    <textarea id="question" rows="3" placeholder="Enter the exam question here..." required></textarea>
+                <!-- Total Marks Badge -->
+                <div class="form-group" style="display: flex; align-items: center; gap: 1rem;">
+                    <label style="margin: 0;">🏆 Total Marks:</label>
+                    <div id="totalMarksBadge" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; padding: 0.4rem 1.2rem; border-radius: 2rem; font-weight: 700; font-size: 1.1rem; min-width: 50px; text-align: center;">0</div>
+                    <span class="hint" style="margin: 0;">(auto-calculated from questions below)</span>
                 </div>
 
-                <!-- Answer Key -->
+                <!-- Questions Container -->
                 <div class="form-group">
-                    <label for="answerKey">✅ Answer Key / Model Answer</label>
-                    <textarea id="answerKey" rows="5" placeholder="Enter the complete model answer here..." required></textarea>
-                    <p class="hint">Write the ideal answer. The AI will use this to evaluate student responses semantically.</p>
-                </div>
-
-                <!-- Total Marks -->
-                <div class="form-group">
-                    <label for="totalMarks">🏆 Total Marks</label>
-                    <input type="number" id="totalMarks" min="1" max="100" placeholder="e.g., 10" required />
-                </div>
-
-                <!-- Steps Section -->
-                <div class="form-group">
-                    <div class="flex-between">
-                        <label>📋 Marking Steps (Optional)</label>
-                        <button type="button" class="btn btn-secondary" onclick="addStep()" style="padding: 0.4rem 1rem; font-size: 0.85rem;">
-                            + Add Step
+                    <div class="flex-between" style="margin-bottom: 0.8rem;">
+                        <label style="margin: 0; font-size: 1.1rem;">📋 Questions</label>
+                        <button type="button" class="btn btn-secondary" onclick="addQuestion()" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">
+                            + Add Question
                         </button>
                     </div>
-                    <p class="hint">Optionally define specific marking steps. If not provided, VisionGrade will automatically decompose the rubric.</p>
-                    <div class="steps-container" id="stepsContainer"></div>
+                    <p class="hint">Add each question with its number (e.g., 1a, 1b, 2a), answer key, and marks.</p>
+                    <div id="questionsContainer"></div>
                 </div>
 
                 <!-- Submit -->
-                <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">
+                <button type="submit" class="btn btn-primary btn-lg btn-block mt-2" id="submitRubricBtn" disabled>
                     🚀 Save Rubric & Generate ID
                 </button>
             </form>
         </div>
 
         <!-- Rubric Result (shown after submit) -->
-        <div id="rubricResult" style="max-width: 750px; margin: 0 auto;"></div>
+        <div id="rubricResult" style="max-width: 850px; margin: 0 auto;"></div>
 
         <div class="footer">
             <p>VisionGrade — Teacher Portal</p>

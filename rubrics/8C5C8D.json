@@ -1,0 +1,22 @@
+{
+  "rubric_id": "8C5C8D",
+  "subject": "Computer Science",
+  "questions": [
+    {
+      "question_no": "A1",
+      "question": "what is deadlock ?",
+      "answer_key": "Deadlock is a situation in an operating system where two or more processes are unable to proceed because each is waiting for the other to release a resource.",
+      "marks": 2,
+      "steps": []
+    },
+    {
+      "question_no": "A2",
+      "question": "what is addressing modes?",
+      "answer_key": "Addressing Modes :\n\nAddressing modes are the methods used by the CPU to specify the location of an operand (data) in an instruction.\n\n Types of Addressing Modes:\n1. Immediate Addressing Mode\nThe operand value is given directly in the instruction.\nExample: MOV A, 5\n2. Direct Addressing Mode\nThe address of the operand is directly specified.\nExample: MOV A, [1000]\n3. Indirect Addressing Mode\nThe address of the operand is stored in another register.\nExample: MOV A, [R1]\n4. Register Addressing Mode\nThe operand is stored in a register.\nExample: MOV A, B\n5. Indexed Addressing Mode\nThe effective address is calculated using an index register.\nExample: MOV A, [R1 + 5]\nAdvantages:\nProvides flexibility in accessing data\nEfficient use of memory and registers",
+      "marks": 5,
+      "steps": []
+    }
+  ],
+  "total_marks": 7,
+  "created_at": "2026-04-06T18:55:44.913455"
+}

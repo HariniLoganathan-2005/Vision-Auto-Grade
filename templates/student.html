@@ -35,7 +35,7 @@
     <div class="main-container">
         <div class="page-header">
             <h1>👨‍🎓 Student Portal</h1>
-            <p>Upload your handwritten answer sheet for instant AI-powered evaluation with detailed feedback.</p>
+            <p>Upload your handwritten answer sheet (image or PDF) for instant AI-powered evaluation with detailed feedback.</p>
         </div>
 
         <div id="alertBox"></div>
@@ -82,24 +82,31 @@
                     </div>
                 </div>
 
-                <!-- Image Upload -->
+                <!-- File Upload (Image or PDF) -->
                 <div class="form-group">
-                    <label>📸 Answer Sheet Photo</label>
+                    <label>📸 Answer Sheet (Image or PDF)</label>
                     <div class="file-upload-area" id="uploadArea">
-                        <input type="file" id="imageInput" name="image" accept="image/*" required />
+                        <input type="file" id="fileInput" name="answersheet" accept="image/*,.pdf" required />
                         <div class="upload-icon">📄</div>
                         <div class="upload-text">
                             <strong>Click to upload</strong> or drag and drop
                         </div>
-                        <div class="upload-hint">PNG, JPG, JPEG up to 16MB</div>
+                        <div class="upload-hint">PNG, JPG, JPEG, or PDF — up to 32MB</div>
                     </div>
                     <img id="imagePreview" class="image-preview" alt="Preview" />
+                    <div id="pdfPreview" class="pdf-preview" style="display: none;">
+                        <div class="pdf-icon">📑</div>
+                        <div class="pdf-info">
+                            <strong id="pdfFileName"></strong>
+                            <span id="pdfPageInfo"></span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Tips -->
                 <div class="alert alert-info" style="margin-bottom: 1.5rem;">
                     <span>💡</span>
-                    <span><strong>Tips for best results:</strong> Ensure good lighting, hold camera steady, capture the full page, and write clearly.</span>
+                    <span><strong>Tips for best results:</strong> Ensure good lighting, hold camera steady, capture the full page, and write clearly. For multi-page answers, upload a PDF.</span>
                 </div>
 
                 <!-- Submit -->

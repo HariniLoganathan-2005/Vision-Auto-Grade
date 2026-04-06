@@ -998,6 +998,135 @@ select option {
 .flex-center { display: flex; align-items: center; justify-content: center; }
 .flex-between { display: flex; align-items: center; justify-content: space-between; }
 
+/* ---- Question Blocks (Teacher Portal) ---- */
+.question-block {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.question-block:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.question-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.question-block-title {
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.question-block .form-group {
+    margin-bottom: 0.8rem;
+}
+
+.question-block .form-group label {
+    font-size: 0.85rem;
+}
+
+.question-block .btn-remove {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition-fast);
+}
+
+.question-block .btn-remove:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ---- PDF Preview (Student Portal) ---- */
+.pdf-preview {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius-md);
+    margin-top: 1rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.pdf-preview .pdf-icon {
+    font-size: 2.5rem;
+}
+
+.pdf-preview .pdf-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.pdf-preview .pdf-info strong {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.pdf-preview .pdf-info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ---- Question Group (Results Page) ---- */
+.question-group {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.question-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.question-group-header .q-label {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.question-group-header .q-score {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.question-group-header .q-score.full { color: var(--success); }
+.question-group-header .q-score.partial { color: var(--warning); }
+.question-group-header .q-score.missed { color: var(--danger); }
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
     .main-container { padding: 80px 1rem 2rem; }
